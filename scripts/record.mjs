@@ -1,3 +1,4 @@
+import { durationSeconds } from "./showcase-config.js";
 import { buildShowcase } from "./build-showcase.mjs";
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
@@ -10,8 +11,7 @@ const ffmpeg = process.env.FFMPEG || "ffmpeg";
 execFileSync(ffmpeg, ["-version"], { stdio: "ignore" });
 const width = 1920,
   height = 1080,
-  fps = 24,
-  seconds = 12;
+  fps = 30;
 const bundle = await build({
   entryPoints: ["scripts/showcase.js"],
   bundle: true,
@@ -36,9 +36,12 @@ try {
     deviceScaleFactor: 1,
   });
   await page.setContent(
-    `<style>*{margin:0}</style><canvas id="film" width="${width}" height="${height}"></canvas>`,
+    `<style>*{margin:0}</style><canvas id="film" width="${width * 1.2}" height="${height * 1.2}"></canvas>`,
   );
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
+  await page.evaluate(() => {
+    window.filmScene = window.showcase.create(document.querySelector("#film"));
+  });
   const encoder = spawn(
     ffmpeg,
     [
@@ -56,11 +59,11 @@ try {
       "-c:v",
       "libx264",
       "-crf",
-      "18",
+      "17",
       "-preset",
-      "medium",
+      "fast",
       "-vf",
-      "scale=in_range=full:out_range=tv:out_color_matrix=bt709",
+      `scale=${width}:${height}:flags=lanczos:in_range=full:out_range=tv:out_color_matrix=bt709`,
       "-colorspace",
       "bt709",
       "-color_trc",
@@ -79,14 +82,14 @@ try {
   );
   const done = once(encoder, "close");
   try {
-    const frames = fps * seconds;
+    const frames = fps * durationSeconds;
     for (let i = 0; i < frames; i++) {
       const image = await page.evaluate(
         (t) => {
-          window.showcase.render(t);
+          window.filmScene.render(t);
           return document
             .querySelector("#film")
-            .toDataURL("image/jpeg", 0.97)
+            .toDataURL("image/jpeg", 0.98)
             .split(",")[1];
         },
         i / (frames - 1),
@@ -109,7 +112,7 @@ try {
       "-i",
       video,
       "-vf",
-      "fps=12,scale=704:396:flags=lanczos",
+      "fps=15,scale=704:396:flags=lanczos",
       "-c:v",
       "libwebp_anim",
       "-quality",
@@ -130,7 +133,7 @@ try {
       "error",
       "-y",
       "-ss",
-      "8.2",
+      "17.8",
       "-i",
       video,
       "-frames:v",

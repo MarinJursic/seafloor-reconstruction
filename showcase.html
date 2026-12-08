@@ -1,4 +1,193 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Monterey Canyon · Contours and depth trace</title><style>
-*{box-sizing:border-box}html,body,main{width:100%;height:100%;margin:0;overflow:hidden;background:#0d151c}main{position:relative}canvas,video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}video[hidden],canvas[hidden],button[hidden],svg[hidden]{display:none}nav{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));display:flex;gap:4px;padding:3px;border-radius:100px;background:#10202bd9;opacity:0;pointer-events:none}main[data-controls] nav,nav:focus-within{opacity:1;pointer-events:auto}button{background:none;color:#f5f4ed;border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button:focus-visible{outline:2px solid #ffc680}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}main:not([data-controls]):not(:focus-within){cursor:none}@media(prefers-reduced-motion:no-preference){nav{transition:opacity .15s}}
-</style></head><body><main aria-label="Monterey Canyon reconstruction"><canvas id="film" role="img" aria-label="An orbiting 3D view of Monterey Canyon. A silver depth trace turns amber across a missing strip, followed by contours of the predicted depth."></canvas><video hidden muted loop playsinline preload="none" poster="STILL_URL" data-source="MOVIE_URL" aria-label="Monterey Canyon depth reconstruction"></video><nav aria-label="Showcase controls"><button type="button" id="play" aria-label="Pause animation"><svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg><svg id="playIcon" hidden viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 11 8-11 8z"/></svg></button><button type="button" id="full" aria-label="Enter full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></nav><output id="status" aria-live="polite"></output></main><script>/*SHOWCASE_SCRIPT*/</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Monterey Canyon · Contour formation</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #0d151c;
+        font: 14px system-ui;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      main {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      main {
+        position: relative;
+        background: #0d151c;
+      }
+      canvas,
+      video {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      body [hidden] {
+        display: none;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        position: absolute;
+        bottom: max(18px, env(safe-area-inset-bottom));
+        right: max(18px, env(safe-area-inset-right));
+        padding: 5px 8px;
+        background: rgba(9, 17, 23, 0.84);
+        border: 1px solid #71808877;
+        border-radius: 28px;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      main[data-controls] nav,
+      nav:focus-within {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      button,
+      a {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: #eff3ef;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        padding: 0;
+      }
+      svg {
+        width: 17px;
+        height: 17px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.55;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      input {
+        width: clamp(72px, 14vw, 150px);
+        height: 40px;
+        margin: 0 6px;
+        accent-color: #e6b270;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid #efbc79;
+        outline-offset: 1px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      main:not([data-controls]) {
+        cursor: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        nav {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="viewer" aria-label="Monterey Canyon reconstruction">
+      <p id="description" hidden>
+        One depth profile crosses a 320 metre gap in Monterey Canyon. Silver
+        follows the survey-derived surface and amber follows the model
+        prediction. Parallel profiles spread from the first line along the
+        entire strip. Four points on neighboring profiles mark a predicted depth
+        of 1,025 metres. A line follows that depth around the depression until
+        it closes. Nearby contours form at 25 metre intervals, then the strip
+        fills. Press C to replay the contour detail. The vertical scale is
+        exaggerated two times. Space pauses, F enters full screen, and End
+        pauses on the finished terrain.
+      </p>
+      <video
+        id="movie"
+        muted
+        playsinline
+        preload="none"
+        poster="STILL_URL"
+        data-src="MOVIE_URL"
+        aria-describedby="description"
+        aria-label="Recorded canyon animation"
+      ></video>
+      <canvas
+        id="film"
+        width="960"
+        height="540"
+        role="img"
+        aria-label="Animated 3D terrain reconstruction"
+        aria-describedby="description"
+        hidden
+      ></canvas>
+      <nav aria-label="Playback controls">
+        <button
+          id="toggle"
+          type="button"
+          aria-label="Pause animation"
+          title="Play or pause (Space)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="togglePath" d="M8 5v14m8-14v14" />
+          </svg>
+        </button>
+        <input
+          id="position"
+          type="range"
+          min="0"
+          max="1000"
+          step="1"
+          value="0"
+          aria-label="Animation position"
+        />
+        <button
+          id="full"
+          type="button"
+          aria-label="Enter full screen"
+          title="Full screen (F)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+          </svg>
+        </button>
+        <a
+          id="save"
+          download="monterey-contours.mp4"
+          aria-label="Download the 1080p video"
+          title="Download video"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+        ></a>
+      </nav>
+      <output id="status" class="sr" aria-live="polite"></output>
+    </main>
+    <script>
+      /*SHOWCASE_SCRIPT*/
+    </script>
+  </body>
+</html>

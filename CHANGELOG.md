@@ -1,5 +1,9 @@
 # Release history
 
+## 2.3.0 · 2026-12-08
+
+The showcase traces a 1,025 m contour through four points on parallel depth profiles, then fills the missing strip. The README shows the same 18-second sequence. Press C in the viewer to replay the contour, or use the slider to inspect a frame.
+
 ## 2.2.0 · 2026-12-08
 
 Adds a full-screen 3D showcase of the canyon wall. The depth trace crosses a withheld strip and predicted contours spread out along it. Includes a 1080p film, an animated WebP and an offline viewer with portrait framing.

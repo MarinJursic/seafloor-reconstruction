@@ -68,3 +68,51 @@ test("candidate selected using the validation score", () => {
     ),
   );
 });
+
+test("showcase contours follow the stored reconstruction, including the four 1,025 m crossings", () => {
+  const paths = read("showcase-contours");
+  const gap = grid.gaps[320];
+  const [start, end] = gap.bands[1];
+  const [firstStart, firstEnd] = gap.bands[0];
+  const offset = firstEnd - firstStart;
+  function depth(row, col) {
+    return row >= start && row < end
+      ? gap.learned[(offset + row - start) * cols + col] / 100
+      : referenceAt(row, col);
+  }
+  function triangleDepth(x, y) {
+    const col = Math.min(Math.floor(x), cols - 2),
+      row = Math.floor(y);
+    const u = x - col,
+      v = y - row;
+    if (u + v <= 1)
+      return (
+        depth(row, col) * (1 - u - v) +
+        depth(row, col + 1) * u +
+        depth(row + 1, col) * v
+      );
+    return (
+      depth(row + 1, col + 1) * (u + v - 1) +
+      depth(row, col + 1) * (1 - v) +
+      depth(row + 1, col) * (1 - u)
+    );
+  }
+  for (const { level, points, closed } of paths) {
+    assert.equal(level % 25, 0);
+    if (closed) assert.deepEqual(points[0], points.at(-1));
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i],
+        [px, py] = points[i - 1];
+      assert.ok(y >= start - 0.5 && y <= end - 0.5);
+      assert.ok(Math.abs(triangleDepth(x, y) - level) < 1e-5);
+      assert.ok(
+        Math.abs(triangleDepth((px + x) / 2, (py + y) / 2) - level) < 1e-5,
+      );
+    }
+  }
+  const main = paths.find(
+    (p) => p.closed && p.level === 1025 && p.points.some(([x]) => x === 156),
+  );
+  const intersections = main.points.slice(0, -1).filter(([x]) => x % 2 === 0);
+  assert.deepEqual(intersections.map(([x]) => x).sort(), [154, 154, 156, 156]);
+});

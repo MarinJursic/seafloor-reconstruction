@@ -293,6 +293,17 @@ test("full-bleed showcase frames desktop and portrait, pauses and handles browse
     expect(await page.locator("body").innerText()).toBe("");
   }
   const capture = () => canvas.evaluate((c) => c.toDataURL());
+  await expect(
+    page.getByRole("slider", { name: "Animation position" }),
+  ).toHaveValue("1000");
+  await page.keyboard.press("c");
+  await expect
+    .poll(() => page.locator("#position").inputValue().then(Number))
+    .toBeGreaterThanOrEqual(410);
+  await expect(
+    page.getByRole("button", { name: "Pause animation" }),
+  ).toBeAttached();
+  await page.keyboard.press("End");
   const paused = await capture();
   await page.keyboard.press("Space");
   await expect(
@@ -361,7 +372,15 @@ test("showcase plays the embedded film offline without WebGL", async ({
           v.videoHeight,
         ]),
       )
-      .toEqual([12, true, 1920, 1080]);
+      .toEqual([18, true, 1920, 1080]);
+    await expect
+      .poll(() => video.evaluate((v) => v.currentTime))
+      .toBeGreaterThan(17.9);
+    await page.keyboard.press("c");
+    await expect
+      .poll(() => video.evaluate((v) => v.currentTime))
+      .toBeLessThan(12);
+    await page.keyboard.press("End");
     await page.keyboard.press("Space");
     await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
   } finally {
