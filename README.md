@@ -7,7 +7,7 @@ How much of a canyon can you recover when a strip of its depth map is missing? T
     <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="outputs/walkthrough-poster.webp">
     <source media="(max-width: 640px)" type="image/avif" srcset="outputs/walkthrough-mobile.avif">
     <source type="image/avif" srcset="outputs/walkthrough.avif">
-    <img width="960" height="540" src="outputs/walkthrough.webp" alt="Parallel depth profiles cross a missing strip in Monterey Canyon. An amber line connects four points at 1,025 m and closes around a depression before the reconstructed surface fills in.">
+    <img src="outputs/walkthrough.webp" alt="Parallel depth profiles cross a missing strip in Monterey Canyon. An amber line connects four points at 1,025 m and closes around a depression before the reconstructed surface fills in.">
   </picture>
 </a>
 
