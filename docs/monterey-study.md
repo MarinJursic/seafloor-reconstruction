@@ -46,7 +46,7 @@ Peter Dartnell, Andrew C. Ritchie, David P. Finlayson and Rikk G. Kvitek (2015),
 
 The source metadata marks this USGS product **CC0 1.0** and requests attribution. Its May 5, 2026 metadata revision records a hosting migration with unchanged data. The archived descriptive metadata is included with the derived windows. The terrain, thumbnails, profile and error map all come from these windows. The contour mark and control glyphs were drawn for this application. The UI screenshots are captures of the working product. [Publisher metadata copy](../analysis/source-metadata.txt) · [CC0 terms](https://creativecommons.org/publicdomain/zero/1.0/)
 
-Three.js is MIT licensed. Geist and IBM Plex Mono use the SIL Open Font License 1.1. The standalone build embeds the license notices. The source credit applies to the dataset. This private repository makes no separate public code license grant.
+Three.js is MIT licensed. Geist and IBM Plex Mono use the SIL Open Font License 1.1. The standalone build embeds the license notices. The source credit applies to the dataset. This repository makes no separate public code license grant.
 
 NOAA NCEI provides the broader archive context. This release uses the USGS grid identified above for every numerical comparison. GEBCO grid cells and Type Identifier values play no role in the experiment. [NCEI bathymetry](https://www.ncei.noaa.gov/products/bathymetry) · [NCEI viewer](https://www.ncei.noaa.gov/maps/bathymetry/) · [GEBCO 2026](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid)
 

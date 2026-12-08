@@ -2,7 +2,7 @@
 
 A depth grid can look smooth across a gap while missing a steep wall. This study asks how accurately visible survey banks constrain the missing depths, how much along-strip information helps, and how well uncertainties calibrated in one canyon travel to other terrain.
 
-**Primary result.** A three-member residual ensemble lowered equal-site MAE from 0.594 m for PCHIP to 0.530 m across two external USGS products. The paired change was −0.064 m, or a 10.8% reduction. All seven sampled tiles favored the ensemble when averaged over their six scenarios. Six came from one product. [Protocol committed before scoring](https://github.com/MarinJursic/seafloor-gaps-explorer/blob/6c9b5b624d97853206e14c11197035523fbf61d7/docs/transfer-protocol.md)
+**Primary result.** A three-member residual ensemble lowered equal-site MAE from 0.594 m for PCHIP to 0.530 m across two external USGS products. The paired change was −0.064 m, or a 10.8% reduction. All seven sampled tiles favored the ensemble when averaged over their six scenarios. Six came from one product. [Protocol committed before scoring](https://github.com/MarinJursic/seafloor-reconstruction/blob/6c9b5b624d97853206e14c11197035523fbf61d7/docs/transfer-protocol.md)
 
 ![External MAE increases with width while observed coverage exceeds nominal levels](../outputs/04-transfer-results.png)
 

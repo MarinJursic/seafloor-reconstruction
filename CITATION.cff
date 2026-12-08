@@ -7,7 +7,7 @@ date-released: 2026-12-08
 authors:
   - family-names: Jursic
     given-names: Marin
-repository-code: "https://github.com/MarinJursic/seafloor-gaps-explorer"
+repository-code: "https://github.com/MarinJursic/seafloor-reconstruction"
 keywords:
   - bathymetry
   - spatial statistics

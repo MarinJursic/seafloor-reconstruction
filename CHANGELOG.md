@@ -6,4 +6,4 @@ Adds external transfer testing on two USGS products, eight estimators and ablati
 
 ## 1.0.0 · 2026-12-08
 
-Introduced the offline 3D and flat Monterey Canyon workspace, depth profile, continuous-strip experiment, linear and ridge baselines and three geographically separated development windows. [Original revision](https://github.com/MarinJursic/seafloor-gaps-explorer/commit/dba0942231356507c73372c944ddb2661f70c491)
+Introduced the offline 3D and flat Monterey Canyon workspace, depth profile, continuous-strip experiment, linear and ridge baselines and three geographically separated development windows. [Original revision](https://github.com/MarinJursic/seafloor-reconstruction/commit/dba0942231356507c73372c944ddb2661f70c491)

@@ -1,8 +1,8 @@
-# Seafloor Gaps Explorer
+# Seafloor Reconstruction
 
-How well can a model reconstruct a missing strip of seafloor survey data when the terrain changes? Explore the measured-survey reference in Monterey Canyon, inspect where a reconstruction misses a canyon wall, then test how a Monterey-trained model performs on two other USGS products.
+Predicts missing depths in seafloor maps and shows how accurate the predictions are. The interactive app, Seafloor Gaps Explorer, lets you inspect a missed canyon wall in Monterey and compare eight methods on two other USGS survey grids.
 
-**[Download the offline explorer and research bundle](https://github.com/MarinJursic/seafloor-gaps-explorer/releases/tag/v2.0.0)** · [Methods and results](docs/transfer-study.md) · [Frozen protocol](docs/transfer-protocol.md) · [Cite this software](CITATION.cff)
+**[Download the offline explorer and research bundle](https://github.com/MarinJursic/seafloor-reconstruction/releases/tag/v2.0.0)** · [Methods and results](docs/transfer-study.md) · [Frozen protocol](docs/transfer-protocol.md) · [Cite this software](CITATION.cff)
 
 ![Rotatable Monterey Canyon terrain with a depth profile and holdout errors](outputs/01-survey.png)
 
@@ -61,10 +61,10 @@ To regenerate the source subsets, run python analysis/acquire.py and python -m a
 
 | Review question | Evidence |
 |---|---|
-| What was fixed before external scoring? | [Dated protocol commit](https://github.com/MarinJursic/seafloor-gaps-explorer/commit/6c9b5b624d97853206e14c11197035523fbf61d7) |
+| What was fixed before external scoring? | [Dated protocol commit](https://github.com/MarinJursic/seafloor-reconstruction/commit/6c9b5b624d97853206e14c11197035523fbf61d7) |
 | What did the models learn? | [Network and gradients](analysis/transfer/network.py), [kriging and interpolation](analysis/transfer/models.py), [checkpoint and training traces](analysis/transfer/artifacts) |
 | Can I recompute the claims? | [Evaluation code](analysis/transfer/study.py), [CSV scores and intervals](analysis/transfer/artifacts), [numerical tests](analysis/transfer/test_transfer.py) |
 | Where did the data come from? | [Archive hashes, tile bounds and coordinate systems](analysis/transfer/data/manifest.json), [publisher metadata](analysis/transfer/provenance), [Monterey survey and rights](docs/monterey-study.md#source-and-rights) |
 | Why does the interface look this way? | [Design references](docs/monterey-study.md#design-references), [layout review](docs/layout-review.md), [short case-study copy](outputs/research-summary.txt) |
 
-Marin Jursic defined the project brief and application goals. Codex assisted with implementation, experiment execution, testing and documentation. This is an independent research-software case study. Source credit belongs to the USGS and its named survey partners, including MBARI and CSUMB. Data terms and third-party software notices are described in the study documentation and embedded in the offline build. The private project makes no separate public source-code license grant. The publisher excludes navigational use. [Monterey sources](docs/monterey-study.md#source-and-rights) · [External data credits](docs/transfer-study.md#data-credit-and-reproducibility) · [Release history](CHANGELOG.md)
+Marin Jursic defined the project brief and application goals. Codex assisted with implementation, experiment execution, testing and documentation. This is an independent research-software case study. Source credit belongs to the USGS and its named survey partners, including MBARI and CSUMB. Data terms and third-party software notices are described in the study documentation and embedded in the offline build. The project makes no separate public source-code license grant. The publisher excludes navigational use. [Monterey sources](docs/monterey-study.md#source-and-rights) · [External data credits](docs/transfer-study.md#data-credit-and-reproducibility) · [Release history](CHANGELOG.md)
