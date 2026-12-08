@@ -1,70 +1,62 @@
 # Seafloor Reconstruction
 
-Predicts missing depths in seafloor maps and shows how accurate the predictions are. The interactive app, Seafloor Gaps Explorer, lets you inspect a missed canyon wall in Monterey and compare eight methods on two other USGS survey grids.
+How much of a canyon can you recover when a strip of its depth map is missing? This explorer hides strips from a USGS survey grid, predicts their depths, and lets you compare each prediction with the survey.
 
-**[Download the offline explorer and research bundle](https://github.com/MarinJursic/seafloor-reconstruction/releases/tag/v2.0.0)** · [Methods and results](docs/transfer-study.md) · [Frozen protocol](docs/transfer-protocol.md) · [Cite this software](CITATION.cff)
+[![Walkthrough of the survey, missing strips, predicted depth and error in Monterey Canyon](outputs/walkthrough.gif)](outputs/walkthrough.mp4)
 
-![Rotatable Monterey Canyon terrain with a depth profile and holdout errors](outputs/01-survey.png)
+[Download the offline explorer](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/seafloor-gaps-explorer.html) · [Watch the full-size walkthrough](outputs/walkthrough.mp4)
 
-## What the experiment found
+## Try it
 
-| External depth MAE | Hueneme Canyon · 6 tiles | Half Moon Bay · 1 tile | Equal-site average |
+Open the downloaded HTML file in a browser. In **Gaps**, three strips disappear from the terrain and the depth profile. Switch to **Prediction** to see the filled strips in amber. **Error** shows where the estimate missed. Choose **Inspect gap** and move along the profile to read both depths at the same point.
+
+The Monterey view compares ridge regression with linear interpolation. **Study results** opens a separate experiment that compares eight methods on two other surveys.
+
+## What the results show
+
+The model trained in Monterey had the lowest average depth error on both external surveys. Each number below is a mean absolute error in meters. Smaller is better. The last column gives the two sites equal weight.
+
+| Method | Hueneme Canyon · 6 tiles | Half Moon Bay · 1 tile | Average |
 |---|---:|---:|---:|
-| Linear interpolation | 1.313 m | 0.169 m | 0.741 m |
-| Shape-preserving cubic (PCHIP) | 1.018 m | 0.170 m | 0.594 m |
-| Local universal kriging | 0.994 m | 0.163 m | 0.578 m |
-| **2D residual ensemble** | **0.902 m** | **0.158 m** | **0.530 m** |
+| Straight-line interpolation | 1.313 | 0.169 | 0.741 |
+| Shape-preserving cubic (PCHIP) | 1.018 | 0.170 | 0.594 |
+| Universal kriging | 0.994 | 0.163 | 0.578 |
+| **Neural ensemble** | **0.902** | **0.158** | **0.530** |
 
-The trained ensemble reduced equal-site MAE by **10.8% relative to PCHIP**. The paired change was −0.064 m, with a within-site tile bootstrap range of −0.131 to −0.019 m. Six of seven external tiles came from Hueneme. At 320 m gap width the worst Hueneme ensemble miss was **37.30 m**. The nominal 90% intervals covered 95.1% at Hueneme and 95.7% at Half Moon Bay. These are retrospective comparisons to processed survey grids, which may themselves contain interpolation. [All eight methods, ablations, error by slope and coverage](docs/transfer-study.md) · [Per-tile measurements](analysis/transfer/artifacts/tile-metrics.csv)
+That is **0.064 m less error than PCHIP**, about 6 cm or 10.8%. Wider gaps were harder. The ensemble averaged **0.254 m** error across 80 m gaps, **0.442 m** across 160 m gaps, and **0.894 m** across 320 m gaps. Its largest single miss was **37.30 m**.
 
-![Error increases with strip width and nominal intervals overcover in both test areas](outputs/04-transfer-results.png)
+Only one Half Moon Bay tile had enough complete survey coverage to qualify. The seven tiles tell us how the models performed on these two maps. The surveys had already been processed into grids, so the scores measure agreement with those grids. Their accuracy relative to the actual seafloor is a separate question.
 
-## Explore
+## How it works
 
-Download the release ZIP, extract it, and open **seafloor-gaps-explorer.html**. Fonts, model outputs and terrain are embedded. The terrain supports keyboard orbit and a flat view. In **Inspect gap**, follow the reference and reconstruction sample by sample. Under **Holdout error → Transfer study**, choose an external survey, gap width and direction to see its eight methods and calibrated depth profile. [Monterey error detail](outputs/02-gap-error.png) · [Mobile workspace](outputs/03-mobile.png) · [Transfer study](outputs/05-transfer-study.png)
+~~~text
+Monterey survey
+  |-- eastern patch   --> fit models using artificial gaps
+  |-- central patch   --> choose settings and stopping points
+  '-- separate tiles  --> calibrate prediction intervals
 
-To run from source, use Node 22 or later.
+New survey grid --> hide two strips --> visible banks --> predict depths
+                         |                                    |
+                         '-- save hidden reference depths ----+--> score error
+~~~
+
+The external tests used two strip directions and three widths. The test surveys supplied no training or calibration examples. The nominal 90% intervals covered 95.1% of withheld cells at Hueneme and 95.7% at Half Moon Bay. [Full study, equations and results](docs/transfer-study.md) · [Protocol recorded before scoring](docs/transfer-protocol.md)
+
+## Run locally
+
+Use Node 22 or later. Open [localhost:4379](http://127.0.0.1:4379) after starting the server.
 
 ~~~sh
 npm ci
 npm run dev
 ~~~
 
-Open [localhost:4379](http://127.0.0.1:4379). Set PORT to choose another port. Run npm run build after edits or to create dist/index.html. The simple server builds at startup.
+To verify the numbers, Python can score the included grids and checkpoint offline after the dependencies are installed. [Setup, training and verification commands](docs/reproduce.md)
 
-## Reproduce the study
+## Sources
 
-The committed arrays and checkpoint support offline evaluation after dependency installation. Use Python 3.9–3.12.
+- **Monterey Canyon.** MBARI collected the multibeam survey in 1998. USGS published the 5 m grid. The explorer averages it into 20 m cells. [USGS Monterey metadata](https://cmgds.marine.usgs.gov/data/csmp/MontereyCanyon/metadata/BathymetryB_5m_MontereyCanyon_metadata.html)
+- **Hueneme Canyon.** The USGS product combines multibeam surveys and nearshore lidar. [USGS Hueneme metadata](https://pubs.usgs.gov/ds/781/HuenemeCanyon/metadata/Bathymetry_HuenemeCanyon_metadata_faq.html)
+- **Half Moon Bay.** The offshore grid comes from California State University Monterey Bay and USGS survey work. [USGS Half Moon Bay metadata](https://cmgds.marine.usgs.gov/catalog/pcmsc/SeriesReports/DS_DDS/DS_781/HalfMoonBay/Bathymetry_OffshoreHalfMoonBay_metadata.faq.html)
 
-~~~sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r analysis/requirements.txt
-python -m analysis.transfer.study evaluate
-python -m analysis.transfer.figure
-python -m unittest discover -s analysis -p 'test_*.py' -v
-npm test
-npx playwright install chromium
-npm run test:ui
-~~~
-
-To retrain the ensemble from the included Monterey subsets, run the following before evaluation. The fit includes validation, early stopping and interval calibration. Exact floating-point results can depend on BLAS and hardware.
-
-~~~sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m analysis.transfer.study fit
-python -m analysis.transfer.study evaluate
-~~~
-
-To regenerate the source subsets, run python analysis/acquire.py and python -m analysis.transfer.data. Each command checks the upstream archive digest before reading any cells. Raw archives are cached in the ignored work/cache directory. Run python analysis/experiment.py to reproduce the original Monterey terrain and results. To capture the UI use npm run capture. To build the offline release use npm run build followed by python scripts/package_release.py. A locally installed Google Chrome can be used via CHROME_CHANNEL=chrome.
-
-## Evidence and attribution
-
-| Review question | Evidence |
-|---|---|
-| What was fixed before external scoring? | [Dated protocol commit](https://github.com/MarinJursic/seafloor-reconstruction/commit/6c9b5b624d97853206e14c11197035523fbf61d7) |
-| What did the models learn? | [Network and gradients](analysis/transfer/network.py), [kriging and interpolation](analysis/transfer/models.py), [checkpoint and training traces](analysis/transfer/artifacts) |
-| Can I recompute the claims? | [Evaluation code](analysis/transfer/study.py), [CSV scores and intervals](analysis/transfer/artifacts), [numerical tests](analysis/transfer/test_transfer.py) |
-| Where did the data come from? | [Archive hashes, tile bounds and coordinate systems](analysis/transfer/data/manifest.json), [publisher metadata](analysis/transfer/provenance), [Monterey survey and rights](docs/monterey-study.md#source-and-rights) |
-| Why does the interface look this way? | [Design references](docs/monterey-study.md#design-references), [layout review](docs/layout-review.md), [short case-study copy](outputs/research-summary.txt) |
-
-Marin Jursic defined the project brief and application goals. Codex assisted with implementation, experiment execution, testing and documentation. This is an independent research-software case study. Source credit belongs to the USGS and its named survey partners, including MBARI and CSUMB. Data terms and third-party software notices are described in the study documentation and embedded in the offline build. The project makes no separate public source-code license grant. The publisher excludes navigational use. [Monterey sources](docs/monterey-study.md#source-and-rights) · [External data credits](docs/transfer-study.md#data-credit-and-reproducibility) · [Release history](CHANGELOG.md)
+For retrospective research. The source products exclude navigational use. Development and analysis used Codex. [Dataset credits and rights](docs/monterey-study.md#source-and-rights) · [Design references](docs/layout-review.md) · [Citation](CITATION.cff)

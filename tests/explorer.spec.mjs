@@ -13,7 +13,8 @@ test("all widths and methods report the published holdout scores", async ({
 }) => {
   await page.goto("/");
   for (const w of Object.keys(grid.gaps)) {
-    await page.locator('[data-width="' + w + '"]').click();
+    await page.getByLabel("Withheld strip width").selectOption(w);
+    await page.getByRole("button", { name: "Prediction settings" }).click();
     for (const method of ["linear", "learned"]) {
       await page.getByLabel("Reconstruction method").selectOption(method);
       const scores = report.results[w].test[method];
@@ -27,6 +28,7 @@ test("all widths and methods report the published holdout scores", async ({
         scores.count.toLocaleString("en-US"),
       );
     }
+    await page.keyboard.press("Escape");
   }
 });
 test("3D orbit, keyboard orbit, reset, vertical scale, layers, and flat view", async ({
@@ -59,12 +61,21 @@ test("3D orbit, keyboard orbit, reset, vertical scale, layers, and flat view", a
   await page.getByRole("button", { name: "Zoom in" }).click();
   await expect(pin).not.toHaveAttribute("style", original);
   await page.getByRole("button", { name: "Reset camera" }).click();
+  await page.getByRole("button", { name: "Prediction settings" }).click();
   await page.getByLabel("Vertical exaggeration").selectOption("3");
   await expect(pin).not.toHaveAttribute("style", original);
   await page.locator('[data-layer="mask"]').click();
   await expect(page.locator(".cursor")).toBeHidden();
+  await expect(page.locator("#ref")).toHaveText("Withheld");
+  await expect(page.getByRole("slider")).toHaveAttribute(
+    "aria-valuetext",
+    /withheld/,
+  );
+  await expect(page.locator("#pred")).toBeHidden();
   await page.locator('[data-layer="recon"]').click();
-  await expect(page.locator(".prediction-key")).toBeVisible();
+  await expect(page.locator("#layer-caption")).toContainText(
+    "Predicted strips",
+  );
   await page.locator('[data-layer="error"]').click();
   await expect(page.locator("#legend-title")).toHaveText("Absolute error (m)");
   await page.locator('[data-view="flat"]').click();
@@ -212,7 +223,7 @@ test("external controls match the frozen survey scores and accessible profile", 
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   const study = dataset("transfer");
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Transfer study" });
+  const trigger = page.getByRole("button", { name: "Study results" });
   await trigger.click();
   const panel = page.getByRole("dialog", { name: "Transfer study" });
   for (const site of ["hueneme", "halfmoon"]) {

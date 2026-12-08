@@ -10,12 +10,6 @@ export const depthRange = terrain.reference.reduce(
   ([min, max], v) => [Math.min(min, v / 100), Math.max(max, v / 100)],
   [Infinity, -Infinity],
 );
-export const layers = [
-  ["survey", "Survey surface", "Gridded reference"],
-  ["mask", "Withheld strips", "Visible model input"],
-  ["recon", "Reconstruction", "Predicted gap depths"],
-  ["error", "Absolute error", "Scored within strips"],
-];
 export function surface(width, method) {
   const gap = terrain.gaps[width];
   const depth = Float64Array.from(terrain.reference, (v) => v / 100);

@@ -11,11 +11,11 @@ import {
 const midDepth = (depthRange[0] + depthRange[1]) / 2;
 const bed = depthRange[1] + 35;
 const levels = [
-  [208, 224, 225],
-  [155, 184, 199],
-  [102, 145, 169],
-  [63, 105, 135],
-  [33, 65, 91],
+  [217, 227, 227],
+  [158, 175, 186],
+  [98, 123, 140],
+  [56, 79, 99],
+  [34, 59, 80],
 ];
 const heat = [
   [51, 61, 73],
@@ -33,7 +33,7 @@ const fragment = `
   uniform int mode; uniform vec2 limits; uniform vec2 bands[3]; uniform float profile;
   float contour(float v,float weight){float k=abs(fract(v+.5)-.5);return 1.-smoothstep(0.,max(.004,fwidth(v))*weight,k);}
   vec3 ocean(float t){
-    vec3 a=vec3(208.,224.,225.),b=vec3(155.,184.,199.),c=vec3(102.,145.,169.),d=vec3(63.,105.,135.),e=vec3(33.,65.,91.);
+    vec3 a=vec3(217.,227.,227.),b=vec3(158.,175.,186.),c=vec3(98.,123.,140.),d=vec3(56.,79.,99.),e=vec3(34.,59.,80.);
     t=clamp(t,0.,1.)*4.;
     return (t<1.?mix(a,b,t):t<2.?mix(b,c,t-1.):t<3.?mix(c,d,t-2.):mix(d,e,t-3.))/255.;
   }
@@ -46,6 +46,7 @@ const fragment = `
       float t=clamp(err/25.,0.,1.)*2.;
       col=hidden?(t<1.?mix(vec3(51.,61.,73.),vec3(154.,127.,81.),t):mix(vec3(154.,127.,81.),vec3(251.,193.,101.),t-1.))/255.:col*.52;
     }
+    if(mode==2 && hidden) col=mix(col,vec3(.88,.63,.36),.66);
     col*=light;
     float ink=contour(depthM/20.,.75)*.19+contour(depthM/100.,1.05)*.19;
     col=mix(col,vec3(.055,.105,.15),ink);
@@ -75,7 +76,7 @@ export class TerrainView {
     this.state = state;
     this.flat = host.querySelector(".flat");
     this.web = host.querySelector(".web");
-    this.az = 0.63;
+    this.az = 0.59;
     this.pitch = 0.53;
     this.zoom = 1;
     this.scene = new THREE.Scene();
@@ -145,12 +146,6 @@ export class TerrainView {
       }),
     );
     this.scene.add(this.side);
-    const grid = new THREE.GridHelper(7400, 37, 0x293d4b, 0x263743);
-    grid.material.transparent = true;
-    grid.material.opacity = 0.39;
-    grid.material.depthWrite = false;
-    this.grid = grid;
-    this.scene.add(grid);
   }
   setData(data) {
     this.data = data;
@@ -182,7 +177,6 @@ export class TerrainView {
     this.mat.uniforms.bands.value = data.bands.map(
       ([a, b]) => new THREE.Vector2(a, b),
     );
-    this.grid.position.y = (midDepth - bed) * ve - 25;
     this.makeSides();
     this.makeRaster();
     this.draw();
@@ -250,13 +244,15 @@ export class TerrainView {
             this.z[Math.min(rows - 1, r + 1) * cols + c]) /
           (4 * spacing);
         const err = this.state.layer === "error";
-        const color =
+        let color =
           err && inside
             ? mixColor(heat, this.data.error[i] / 25)
             : mixColor(
                 levels,
                 (z - depthRange[0]) / (depthRange[1] - depthRange[0]),
               );
+        if (this.state.layer === "recon" && inside)
+          color = color.map((v, k) => 0.34 * v + 0.66 * [224, 161, 92][k]);
         const f =
           Math.max(0.65, Math.min(1.16, 0.96 - 0.38 * grad)) *
           (err && !inside ? 0.52 : 1);
@@ -296,7 +292,7 @@ export class TerrainView {
         }
       for (const x of [-extent / 2, extent / 2])
         for (const z of [-extent / 2, extent / 2]) {
-          v.set(x, this.grid.position.y + 25, z).applyMatrix4(
+          v.set(x, (midDepth - bed) * this.state.ve, z).applyMatrix4(
             this.camera.matrixWorldInverse,
           );
           bounds.expandByPoint(new THREE.Vector2(v.x, v.y));
@@ -424,7 +420,7 @@ export class TerrainView {
     this.draw();
   }
   reset() {
-    this.az = 0.63;
+    this.az = 0.59;
     this.pitch = 0.53;
     this.zoom = 1;
     this.draw();

@@ -1,6 +1,6 @@
 {
   "name": "seafloor-gaps-explorer",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test tests/data.test.mjs",
     "test:ui": "playwright test",
-    "capture": "npm run build && node scripts/capture.mjs"
+    "capture": "npm run build && node scripts/capture.mjs",
+    "record": "npm run build && node scripts/record.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",

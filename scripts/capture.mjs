@@ -14,13 +14,13 @@ const ctx = await browser.newContext({
 try {
   const page = await ctx.newPage();
   await page.goto(pathToFileURL(resolve("dist/index.html")).href);
-  await page.locator("#mae").waitFor();
+  await page.locator(".web").waitFor();
   await page.evaluate(() => document.fonts.ready);
   if (await page.locator('[data-view="3d"]').isDisabled())
     throw Error("Screenshot capture requires WebGL.");
   await mkdir("outputs", { recursive: true });
   await page.screenshot({ path: "outputs/01-survey.png", fullPage: true });
-  await page.locator('[data-width="320"]').click();
+  await page.getByLabel("Withheld strip width").selectOption("320");
   await page.locator('[data-layer="error"]').click();
   await page.getByRole("button", { name: "Inspect gap" }).click();
   await page.getByRole("slider").focus();
@@ -29,7 +29,7 @@ try {
   await page.mouse.move(1, 1);
   await page.screenshot({ path: "outputs/02-gap-error.png", fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1560 });
-  await page.getByRole("button", { name: "Transfer study" }).click();
+  await page.getByRole("button", { name: "Study results" }).click();
   await page
     .locator("#transfer-study")
     .screenshot({ path: "outputs/05-transfer-study.png" });

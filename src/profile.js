@@ -71,7 +71,13 @@ export class Profile {
     const ref = (r) => this.data.depth[r * cols + profileColumn],
       pred = (r) => this.data.pred[r * cols + profileColumn];
     const values = [];
-    for (let r = this.low; r <= this.high; r++) values.push(ref(r), pred(r));
+    const masked = this.state.layer === "mask";
+    const compare = ["recon", "error"].includes(this.state.layer);
+    for (let r = this.low; r <= this.high; r++) {
+      if (masked && this.data.mask[r]) continue;
+      values.push(ref(r));
+      if (compare) values.push(pred(r));
+    }
     const spread = Math.max(...values) - Math.min(...values);
     const step =
       [1, 2, 5, 10, 20, 50, 100, 200, 250, 500].find((s) => s >= spread / 3) ||
@@ -135,23 +141,36 @@ export class Profile {
         (_, i) =>
           (i ? "L" : "M") + x(a + i).toFixed(2) + " " + y(f(a + i)).toFixed(2),
       ).join(" ");
-    const d = line(this.low, this.high, ref);
-    add("path", {
-      d: d + ` L${x(this.high)} ${bottom} L${x(this.low)} ${bottom} Z`,
-      fill: "#668da5",
-      "fill-opacity": ".08",
-    });
-    add("path", { d, fill: "none", stroke: "#c0d0da", "stroke-width": 1.6 });
-    for (const [a, b] of this.data.bands) {
-      if (a <= this.high && b >= this.low)
+    let start = this.low;
+    for (let row = this.low; row <= this.high + 1; row++) {
+      if (row <= this.high && !(masked && this.data.mask[row])) continue;
+      if (start < row) {
+        const d = line(start, row - 1, ref);
         add("path", {
-          d: line(a - 1, b, pred),
-          fill: "none",
-          stroke: "#f4bb72",
-          "stroke-width": 2,
-          "stroke-dasharray": "4 2",
+          d: d + ` L${x(row - 1)} ${bottom} L${x(start)} ${bottom} Z`,
+          fill: "#668da5",
+          "fill-opacity": ".08",
         });
+        add("path", {
+          d,
+          fill: "none",
+          stroke: "#344d63",
+          "stroke-width": 1.6,
+        });
+      }
+      start = row + 1;
     }
+    if (compare)
+      for (const [a, b] of this.data.bands) {
+        if (a <= this.high && b >= this.low)
+          add("path", {
+            d: line(a - 1, b, pred),
+            fill: "none",
+            stroke: "#985016",
+            "stroke-width": 2,
+            "stroke-dasharray": "4 2",
+          });
+      }
     this.marker = element("g", {});
     svg.append(this.marker);
     this.xy = { x, y, pred, ref, top, bottom };
@@ -167,25 +186,30 @@ export class Profile {
         y1: top,
         x2: x(r),
         y2: bottom,
-        stroke: "#dfb985",
+        stroke: "#865120",
         "stroke-width": 1,
         "stroke-dasharray": "2 4",
       }),
-      element("circle", {
-        cx: x(r),
-        cy: y(ref(r)),
-        r: 3.3,
-        fill: "#c0d0da",
-        stroke: "#182431",
-      }),
     );
-    if (this.data.mask[r])
+    const withheld = this.state.layer === "mask" && this.data.mask[r];
+    const compare = ["recon", "error"].includes(this.state.layer);
+    if (!withheld)
+      this.marker.append(
+        element("circle", {
+          cx: x(r),
+          cy: y(ref(r)),
+          r: 3.3,
+          fill: "#344d63",
+          stroke: "#f6f7f5",
+        }),
+      );
+    if (compare && this.data.mask[r])
       this.marker.append(
         element("circle", {
           cx: x(r),
           cy: y(pred(r)),
           r: 2.7,
-          fill: "#f1ba73",
+          fill: "#b96827",
           stroke: "#17222e",
         }),
       );
@@ -194,7 +218,7 @@ export class Profile {
     this.el.setAttribute("aria-valuenow", r);
     this.el.setAttribute(
       "aria-valuetext",
-      `${fmt(r * spacing)} meters from A. Reference ${fmt(ref(r), 1)} meters. ${this.data.mask[r] ? "Reconstructed " + fmt(pred(r), 1) + " meters." : "Visible source cell."}`,
+      `${fmt(r * spacing)} meters from A. ${withheld ? "Survey depth withheld." : "Survey grid " + fmt(ref(r), 1) + " meters."} ${compare && this.data.mask[r] ? "Predicted " + fmt(pred(r), 1) + " meters." : ""}`,
     );
   }
 }

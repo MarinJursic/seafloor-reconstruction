@@ -47,6 +47,8 @@ def package():
                     ".md",
                     ".py",
                     ".png",
+                    ".gif",
+                    ".mp4",
                     ".js",
                     ".css",
                     ".mjs",
@@ -69,7 +71,7 @@ def package():
     (OUT / "SHA256SUMS").write_text(
         "".join(
             f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-            for p in (archive, html)
+            for p in (archive, html, OUT / "walkthrough.mp4")
         )
     )
     print(archive.name, archive.stat().st_size, "bytes")

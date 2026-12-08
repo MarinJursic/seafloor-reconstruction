@@ -44,6 +44,7 @@ jobs:
             outputs/seafloor-gaps-explorer*.zip
             outputs/seafloor-gaps-explorer.html
             outputs/SHA256SUMS
+            outputs/walkthrough.mp4
           if-no-files-found: error
           retention-days: 1
 
@@ -63,4 +64,4 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           sha256sum --check SHA256SUMS
-          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" seafloor-gaps-explorer*.zip seafloor-gaps-explorer.html SHA256SUMS
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" seafloor-gaps-explorer*.zip seafloor-gaps-explorer.html walkthrough.mp4 SHA256SUMS

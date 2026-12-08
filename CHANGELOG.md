@@ -1,5 +1,9 @@
 # Release history
 
+## 2.1.0 · 2026-12-08
+
+Opens on the predicted strips. The survey, missing strips, reconstruction and error share one terrain view. The profile now hides withheld samples in Gaps. Adds a filmed walkthrough and a shorter guide to the existing results.
+
 ## 2.0.0 · 2026-12-08
 
 Adds external transfer testing on two USGS products, eight estimators and ablations, an affine-preserving Laplace ensemble, local Matérn kriging, and empirical interval calibration. The explorer includes an accessible survey, direction and width comparison. The reproducibility bundle contains numerical results, checkpoints, data lineage and a standalone offline build. [Results and limitations](docs/transfer-study.md)

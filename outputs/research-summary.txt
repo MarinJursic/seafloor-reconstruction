@@ -1,4 +1,4 @@
-Seafloor Gaps Explorer | Research software case study | v2.0.0
+Seafloor Gaps Explorer | Research software case study | v2.1.0
 
 How accurately can a model reconstruct a missing seafloor survey strip on unfamiliar terrain? The offline explorer connects a rotatable Monterey Canyon surface to a measured-survey reference profile, withheld strips, reconstructions and error. The transfer study lets a reader change the survey, strip direction and gap width and inspect a calibrated interval against actual withheld reference depths.
 
@@ -6,4 +6,4 @@ A Monterey-trained residual ensemble was compared with seven alternatives and ab
 
 Wider gaps and steep terrain exposed the limit. Average ensemble error rose from 0.254 m at 80 m to 0.894 m at 320 m. Its largest external miss was 37.30 m. Nominal 90% intervals covered 95.1% at Hueneme and 95.7% at Half Moon Bay. Comparisons are against processed USGS reference grids. These seven tiles cannot establish performance on other coastlines or true unsurveyed depths.
 
-Independent project brief by Marin Jursic. Codex-assisted implementation, analysis and verification. Data credit to USGS and the named survey partners, including MBARI and CSUMB. Full attribution, formulas, limitations and the executable study accompany the release.
+Implementation, analysis and verification used Codex. Data credit to USGS and the named survey partners, including MBARI and CSUMB. Full attribution, formulas, limitations and the executable study accompany the release.

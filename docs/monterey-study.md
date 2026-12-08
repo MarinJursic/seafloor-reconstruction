@@ -1,5 +1,7 @@
 # Monterey Canyon workspace and original experiment
 
+This page records the original Monterey experiment. The [current explorer guide](../README.md#try-it) describes the redesigned controls.
+
 A retrospective bathymetry workspace for Monterey Canyon. Rotate a survey-derived depth grid, hide three continuous strips, and compare the reconstruction with the reference along one north–south transect.
 
 ![Monterey Canyon survey surface with depth profile and final holdout scores](../outputs/01-survey.png)

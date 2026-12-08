@@ -4,12 +4,10 @@ import { Profile } from "./profile.js";
 import { icon, mark } from "./icons.js";
 import {
   report,
-  layers,
   widths,
   depthRange,
   surface,
   cols,
-  rows,
   profileColumn,
   spacing,
   fmt,
@@ -19,7 +17,7 @@ const $ = (s) => document.querySelector(s),
 const source =
   "https://cmgds.marine.usgs.gov/data/csmp/MontereyCanyon/metadata/BathymetryB_5m_MontereyCanyon_metadata.html";
 const state = {
-  layer: "survey",
+  layer: "recon",
   method: "learned",
   width: 160,
   ve: 2,
@@ -30,50 +28,47 @@ const state = {
 };
 const [lon, lat] = report.windows.test.centerLonLat;
 const srcLink = `<a href="${source}" target="_blank" rel="noreferrer">USGS DS 781 ${icon("arrow", 13)}</a>`;
-const noteLink =
-  '<button type="button" class="link-button" data-notes>Method &amp; source ' +
-  icon("arrow", 13) +
-  "</button>";
 const button = (attr, label, content) =>
   `<button type="button" ${attr} aria-label="${label}" title="${label}">${content}</button>`;
 const seg = (key, v, label) =>
   `<button data-${key}="${v}" type="button">${label}</button>`;
 $("#app").innerHTML = `
-<header class="topbar"><div class="brand">${mark}<span>Seafloor <b>Gaps Explorer</b></span></div>
-<nav aria-label="Workspace"><button id="explorer-nav" class="active-nav" aria-current="page">${icon("layers")} Explorer</button><button data-notes>${icon("book")} Field notes</button></nav>
-<div class="source-top">${srcLink}</div></header>
+<header class="topbar"><a class="brand" href="#workspace">${mark}<span>Seafloor Reconstruction</span></a>
+<nav aria-label="Research"><button data-notes aria-label="Field notes">Field notes</button><button id="open-study">Study results ${icon("arrow", 14)}</button></nav></header>
 <main id="workspace" tabindex="-1">
 <section class="map" aria-labelledby="map-title">
-<div class="map-heading"><p class="eyebrow"><span class="live-dot"></span>North Pacific / California margin</p><h1 id="map-title">Monterey Canyon</h1>
-<p class="location">How well can we predict depth across a missing survey strip?</p></div>
-<div class="view-switch segmentation" role="group" aria-label="Map projection">${seg("view", "3d", icon("terrain") + "3D terrain")}${seg("view", "flat", icon("plane") + "Flat map")}</div>
+<div class="scene">
+<div class="map-heading"><p class="coordinates">${lat.toFixed(3)}° N &nbsp; ${Math.abs(lon).toFixed(3)}° W</p><h1 id="map-title">Monterey<br>Canyon</h1>
+<p class="layer-caption" id="layer-caption"></p></div>
+<div class="view-switch segmentation" role="group" aria-label="Map projection">${seg("view", "3d", "3D")}${seg("view", "flat", "Flat")}</div>
 <div class="viewport" tabindex="0" role="group" aria-label="Monterey Canyon terrain. In 3D, drag or use arrow keys to orbit. Plus and minus zoom. R resets."><canvas class="web" aria-hidden="true"></canvas><canvas class="flat" hidden aria-hidden="true"></canvas><span class="pin pin-a" aria-hidden="true">A</span><span class="pin pin-b" aria-hidden="true">B</span><i class="cursor" aria-hidden="true"></i></div>
-<div class="map-tools"><div class="compass" aria-label="Grid north"><span>N</span><svg class="north-arrow" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2 17 20 12 16z" fill="#d2dde4"/><path d="M12 2 7 20 12 16z" fill="#748a9c"/></svg></div>
-<div class="zoom-tools">${button('id="zoom-in"', "Zoom in", icon("plus"))}${button('id="zoom-out"', "Zoom out", icon("minus"))}${button('id="reset"', "Reset camera", icon("reset"))}</div></div>
-<div class="map-legend"><div class="small mono" id="legend-title">Depth below NAVD88</div><div class="ramp"></div><div class="ramp-ticks mono"></div><span class="prediction-key" hidden>Amber edges mark predictions</span></div>
-<div class="vertical"><label for="ve">Vertical scale</label><select id="ve" aria-label="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></div>
-<div class="map-footer"><span>${icon("locate", 13)} <span class="mono">${lat.toFixed(3)}° N &nbsp; ${Math.abs(lon).toFixed(3)}° W</span></span><span class="extent-label mono">4.8 × 4.8 km</span><span class="gesture">${icon("orbit", 15)} <span>Drag to orbit</span></span></div>
+<div class="map-tools"><div class="compass" aria-label="Grid north">N<svg class="north-arrow" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1 13 18 8 14 3 18Z" fill="currentColor"/></svg></div>
+${button('id="zoom-in"', "Zoom in", icon("plus"))}${button('id="zoom-out"', "Zoom out", icon("minus"))}${button('id="reset"', "Reset camera", icon("reset"))}</div>
+<div class="map-legend"><span id="legend-title">Depth below NAVD88 (m)</span><div class="ramp"></div><div class="ramp-ticks"></div></div>
+<p class="specimen-scale"><span>4.8 × 4.8 km</span> <span id="ve-readout"></span></p>
+</div>
+<div class="instrument">
+<div class="layer-switch" role="group" aria-label="Terrain layer">${[
+  ["survey", "Survey"],
+  ["mask", "Gaps"],
+  ["recon", "Prediction"],
+  ["error", "Error"],
+]
+  .map(([key, title]) => seg("layer", key, title))
+  .join("")}</div>
+<div class="instrument-options"><label class="width-label">Gap <select id="gap" aria-label="Withheld strip width">${widths.map((v) => `<option value="${v}">${v} m</option>`).join("")}</select></label>
+<button id="settings-toggle" popovertarget="settings" aria-label="Prediction settings" title="Prediction settings">${icon("sliders", 17)}</button></div>
+</div>
+<aside id="settings" popover aria-labelledby="settings-title"><div class="settings-head"><h2 id="settings-title">Prediction settings</h2><button popovertarget="settings" popovertargetaction="hide" aria-label="Close settings">${icon("close", 16)}</button></div>
+<label for="method">Reconstruction method</label><select id="method"><option value="learned">Ridge regression</option><option value="linear">Linear interpolation</option></select>
+<div class="vertical"><label for="ve">Vertical exaggeration</label><select id="ve"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></div>
+<dl><div><dt>Mean absolute error</dt><dd id="mae"></dd></div><div><dt>Error on slopes ≥20°</dt><dd id="steep"></dd></div></dl><p class="stat-note"></p></aside>
 </section>
-<aside class="inspector" aria-label="Layer and experiment controls">
-<section class="inside layers"><div class="section-title"><h2>Map layers</h2>${icon("layers", 17)}</div>
-<div class="layer-list" role="group" aria-label="Terrain layer">${layers.map(([id, title, sub]) => `<button data-layer="${id}" type="button"><canvas class="thumb" width="116" height="76" aria-hidden="true"></canvas><span class="layer-text"><b>${title}</b><small>${sub}</small></span><span class="radio-dot"></span></button>`).join("")}</div>
-</section>
-<section class="inside experiment"><div class="section-title"><h2>Experiment</h2>${icon("sliders", 17)}</div>
-<div class="control"><span id="gap-label">Withheld strip width</span><div class="segmentation width-seg" role="group" aria-labelledby="gap-label">${widths.map((v) => seg("width", v, v + " m")).join("")}</div></div>
-<label class="control" for="method">Reconstruction method<select id="method"><option value="learned">Ridge regression</option><option value="linear">Linear interpolation</option></select></label>
-</section>
-<section class="inside results"><div class="section-title"><h2>Holdout error</h2><button class="info" data-notes aria-label="Read evaluation method">${icon("info", 16)}</button></div>
-<div class="metrics"><div><span class="field-label">Mean absolute</span><strong id="mae"></strong></div><div><span class="field-label">Steep terrain</span><strong id="steep"></strong></div></div>
-<p class="stat-note"></p><div class="research-links">${noteLink}<button type="button" class="link-button" id="open-study">Transfer study ${icon("arrow", 13)}</button></div>
-</section>
-</aside>
-<section class="profile" aria-labelledby="profile-title"><div class="profile-head"><div class="profile-name"><span class="ab">A—B</span><h2 id="profile-title">Depth profile</h2></div>
-<div class="segmentation profile-seg" role="group" aria-label="Profile extent">${seg("focus", "full", "Full transect")}${seg("focus", "gap", "Inspect gap")}</div></div>
-<div class="chart-meta"><span class="unit mono">Depth (m)</span><span class="chart-key"><i class="gap-key"></i>Withheld strip <i class="ref-key"></i>Reference grid <i class="pred-key"></i>Reconstruction</span></div>
-<div class="chart" role="slider" tabindex="0" aria-label="Depth profile sample, north to south"><svg aria-hidden="true"></svg></div>
-<div class="readouts" aria-label="Profile sample"><span>From A <b id="at"></b></span><span>Reference <b id="ref"></b></span><span>Reconstructed <b id="pred"></b></span></div>
-</section></main>
-<footer class="statusbar"><span><i></i> Retrospective experiment</span><span>USGS / MBARI <em>·</em> 20 m analysis grid <em>·</em> NAVD88</span></footer>
+<section class="profile" aria-labelledby="profile-title"><div class="profile-head"><div class="profile-name"><span class="section-mark">A—B</span><h2 id="profile-title">Depth profile</h2></div>
+<div class="profile-seg" role="group" aria-label="Profile extent">${seg("focus", "full", "Full transect")}${seg("focus", "gap", "Inspect gap")}</div></div>
+<div class="profile-body"><div class="readouts" aria-label="Profile sample"><span>Survey grid <b id="ref"></b></span><span>Prediction <b id="pred"></b></span><small>From A <b id="at"></b></small></div>
+<div class="chart" role="slider" tabindex="0" aria-label="Depth profile sample, north to south"><svg aria-hidden="true"></svg></div></div></section></main>
+<footer class="statusbar"><span>20 m survey grid · ${srcLink}</span><span class="gesture"><span>Drag to orbit</span></span></footer>
 <dialog id="notes" aria-labelledby="notes-title"><div class="notes-bar"><span class="eyebrow">Seafloor Gaps Explorer</span><button aria-label="Close field notes" id="close">${icon("close", 18)}</button></div><div class="notes-body">
 <h2 id="notes-title">Field notes</h2><p class="lede">How much seafloor relief can we recover when an entire strip of survey data is hidden?</p>
 <h3>Survey reference</h3><p>MBARI mapped Monterey Canyon with multibeam sonar in 1998. USGS gridded the soundings at 5 m. We averaged four by four source cells to produce each 20 m cell. Depth is positive down from NAVD88. The 4.8 × 4.8 km test patch contains 57,600 reference cells.</p>
@@ -88,9 +83,9 @@ $("#app").innerHTML = `
   })
   .join(
     "",
-  )}</tbody></table></div><p class="footnote">¹ Ridge MAE on steep cells. The inspector reports steep MAE for either method.</p>
+  )}</tbody></table></div><p class="footnote">¹ Ridge MAE on steep cells. Prediction settings reports steep MAE for either method.</p>
 <p>At 320 m, the worst individual ridge error was ${report.results[320].test.learned.maxError.toFixed(2)} m, compared with ${report.results[320].test.linear.maxError.toFixed(2)} m for linear interpolation. The lower average conceals larger local misses.</p><p>Nearby cells share terrain structure. Scores describe these three artificial strips in one canyon patch. They do not measure absolute sounding accuracy or establish performance at other sites.</p>
-<h3>Reading the map</h3><p>A is the north end of the profile. We chose this transect after scoring to show the largest local miss at 320 m. Amber shading on the profile marks withheld cells. The error layer colors only those strips and shows the visible banks in muted relief. Its shape follows the selected reconstruction. Its color scale saturates at 25 m. Drag or use arrow keys on the terrain to orbit. Use the profile’s arrow keys to step 20 m or Page Up and Page Down to step 200 m.</p>
+<h3>Reading the map</h3><p>A is the north end of the profile. We chose this transect after scoring to show the largest local miss at 320 m. Amber shading on the profile marks the withheld strips. Gaps hides their survey depths. Prediction overlays the reconstruction on the survey curve. The error layer colors only those strips and shows the visible banks in muted relief. Its shape follows the selected reconstruction. Its color scale saturates at 25 m. Drag or use arrow keys on the terrain to orbit. Use the profile’s arrow keys to step 20 m or Page Up and Page Down to step 200 m.</p>
 <h3>Data credit</h3><p>Dartnell, Ritchie, Finlayson and Kvitek (2015), BathymetryB [5m], edition 1.0, USGS Data Series 781. MBARI acquisition, USGS processing. Credit also to the California State University Monterey Bay Seafloor Mapping Lab. CC0 1.0. Research use only. ${srcLink}</p>
 </div></dialog>`;
 document.querySelector("#open-study").onclick = openStudy;
@@ -103,7 +98,7 @@ function refresh() {
     const [a, b] = data.bands[state.band];
     state.row = Math.max(a - 3, Math.min(b + 2, state.row));
   }
-  for (const key of ["layer", "view", "width", "focus"])
+  for (const key of ["layer", "view", "focus"])
     $$("[data-" + key + "]").forEach((el) => {
       const v =
         key === "focus" ? (state.focus ? "gap" : "full") : String(state[key]);
@@ -124,7 +119,21 @@ function refresh() {
     " withheld cells · " +
     fmt(stats.steepCount) +
     " at ≥20°";
-  $(".prediction-key").hidden = state.layer !== "recon";
+  $("#gap").value = state.width;
+  $("#ve-readout").textContent =
+    state.view === "flat" ? "Grid north up" : state.ve + "× vertical";
+  const captions = {
+    survey: "Survey-derived depth grid",
+    mask: "Three " + state.width + " m strips withheld",
+    recon:
+      "Predicted strips · " +
+      (state.method === "learned"
+        ? "ridge regression"
+        : "linear interpolation"),
+    error: "Mean absolute error · " + stats.mae.toFixed(2) + " m",
+  };
+  $("#layer-caption").textContent = captions[state.layer];
+  $(".scene").dataset.surface = state.layer;
   const err = state.layer === "error";
   $("#legend-title").textContent = err
     ? "Absolute error (m)"
@@ -145,12 +154,15 @@ function refresh() {
   profile.data = data;
   profile.draw();
   readout();
-  thumbnails();
 }
 function readout() {
   const i = state.row * cols + profileColumn;
   $("#at").textContent = fmt(state.row * spacing) + " m";
-  $("#ref").textContent = fmt(data.depth[i], 1) + " m";
+  $("#ref").textContent =
+    state.layer === "mask" && data.mask[state.row]
+      ? "Withheld"
+      : fmt(data.depth[i], 1) + " m";
+  $("#pred").parentElement.hidden = !["recon", "error"].includes(state.layer);
   $("#pred").textContent = data.mask[state.row]
     ? fmt(data.pred[i], 1) + " m"
     : "Visible cell";
@@ -170,41 +182,7 @@ function selectRow(row) {
   profile.cursor();
   view.draw();
 }
-function thumbnails() {
-  $$(".thumb").forEach((canvas) => {
-    const id = canvas.closest("button").dataset.layer,
-      ctx = canvas.getContext("2d");
-    const w = canvas.width,
-      h = canvas.height,
-      image = ctx.createImageData(w, h);
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        const r = Math.floor((y / h) * rows),
-          c = Math.floor((x / w) * cols),
-          i = r * cols + c,
-          z = id === "recon" ? data.pred[i] : data.depth[i];
-        const slope = (z - data.depth[Math.max(0, r - 1) * cols + c]) / spacing;
-        let v = Math.max(
-          0.15,
-          Math.min(
-            1,
-            (1 - (z - depthRange[0]) / (depthRange[1] - depthRange[0])) * 0.65 +
-              0.27 -
-              slope * 0.33,
-          ),
-        );
-        if (id === "mask" && data.mask[r]) v = 0.07;
-        let rgb = [v * 166 + 14, v * 185 + 22, v * 197 + 29];
-        if (id === "error")
-          rgb = data.mask[r]
-            ? [167 + Math.min(72, data.error[i] * 6), 144, 92]
-            : rgb.map((v) => v * 0.6);
-        image.data.set([...rgb, 255], 4 * (y * w + x));
-      }
-    ctx.putImageData(image, 0, 0);
-  });
-}
-for (const key of ["layer", "view", "width", "focus"])
+for (const key of ["layer", "view", "focus"])
   $$("[data-" + key + "]").forEach((el) =>
     el.addEventListener("click", () => {
       const v = el.dataset[key];
@@ -218,7 +196,7 @@ for (const key of ["layer", "view", "width", "focus"])
           state.row = Math.floor(
             data.bands[state.band].reduce((a, b) => a + b) / 2,
           );
-      } else state[key] = key === "width" ? Number(v) : v;
+      } else state[key] = v;
       refresh();
     }),
   );
@@ -249,5 +227,21 @@ $("#notes").addEventListener("click", (e) => {
       e.target.close();
   }
 });
-$("#explorer-nav").onclick = () => $(".viewport").focus();
+$("#gap").onchange = (e) => {
+  state.width = Number(e.target.value);
+  refresh();
+};
+const settings = $("#settings");
+function positionSettings() {
+  if (!settings.matches(":popover-open")) return;
+  const rect = $("#settings-toggle").getBoundingClientRect();
+  settings.style.right = Math.max(12, innerWidth - rect.right) + "px";
+  const height = settings.offsetHeight;
+  const top = rect.top >= height + 14 ? rect.top - height - 8 : rect.bottom + 8;
+  settings.style.top =
+    Math.max(8, Math.min(innerHeight - height - 8, top)) + "px";
+}
+settings.addEventListener("toggle", positionSettings);
+window.addEventListener("resize", positionSettings);
+window.addEventListener("scroll", positionSettings, { passive: true });
 refresh();
