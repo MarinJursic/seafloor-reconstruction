@@ -1,0 +1,10 @@
+work/
+.taste-skill/
+node_modules/
+dist/
+outputs/*.html
+__pycache__/
+.venv/
+.DS_Store
+test-results/
+playwright-report/

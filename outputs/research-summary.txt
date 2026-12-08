@@ -1,0 +1,18 @@
+Seafloor Gaps Explorer
+
+Explore a 4.8 km square of Monterey Canyon in 3D. Remove continuous strips from a multibeam-derived depth grid, compare two reconstructions, and inspect where each one misses the canyon relief.
+
+MBARI collected the deeper-water multibeam survey in 1998. USGS processed the soundings into a 5 m grid. This experiment averages 4 × 4 source cells to 20 m and compares predictions against that survey-derived surface. It uses three separate windows for training, validation and final testing.
+
+Three east–west strips were hidden together in the final window. Linear interpolation joins their visible banks. The learned ridge model uses slopes on both banks to correct that estimate.
+
+Final mean absolute depth error (meters)
+Strip      Cells     Linear     Ridge     Linear on ≥20°     Ridge on ≥20°
+ 80 m      2,880       2.05      1.80              2.95              2.68
+160 m      5,760       3.70      2.73              5.25              4.01
+320 m     11,520       8.51      5.78             11.58              8.09
+
+Ridge regression reduced average error at each width. At 320 m its worst single-cell miss reached 107.81 m, compared with 64.24 m for linear interpolation. The displayed profile was chosen after scoring to show that local failure. The three scenarios reuse the same strip centers, and nearby cells share seafloor structure. These scores describe one patch, one strip orientation and one processed reference grid. The original gridding may include interpolation.
+
+Source: Dartnell, Ritchie, Finlayson and Kvitek (2015), BathymetryB [5m]—Monterey Canyon and Vicinity, California, edition 1.0. USGS DS 781. MBARI acquisition, USGS processing. Credit also to the California State University Monterey Bay Seafloor Mapping Lab. CC0 1.0. Research use only.
+https://doi.org/10.5066/F7XD0ZQ4

@@ -1,0 +1,390 @@
+Identification_Information:
+  Citation:
+    Citation_Information:
+      Originator: Peter Dartnell
+      Originator: Andrew C. Ritchie
+      Originator: David P. Finlayson
+      Originator: Rikk G. Kvitek
+      Publication_Date: 2015
+      Title: BathymetryB [5m]--Monterey Canyon and Vicinity, California
+      Edition: 1.0
+      Geospatial_Data_Presentation_Form: GeoTiff
+      Series_Information:
+        Series_Name: Data Series
+        Issue_Identification: DS 781
+      Publication_Information:
+        Publication_Place: Reston, VA
+        Publisher: U.S. Geological Survey
+      Online_Linkage: https://doi.org/10.5066/F7XD0ZQ4
+      Online_Linkage: https://cmgds.marine.usgs.gov/data/csmp/MontereyCanyon/data_catalog_MontereyCanyon.html
+      Larger_Work_Citation:
+        Citation_Information:
+          Originator: Nadine E. Golden
+          Publication_Date: 2016
+          Title: California State Waters Map Series Data Catalog
+          Geospatial_Data_Presentation_Form: database
+          Series_Information:
+            Series_Name: Data Series
+            Issue_Identification: DS 781
+          Publication_Information:
+            Publication_Place: Reston, VA
+            Publisher: U.S. Geological Survey
+          Online_Linkage: https://doi.org/10.3133/ds781
+  Description:
+    Abstract:
+      This part of DS 781 presents data for 2-m and 5-m bathymetry and shaded-relief maps of Monterey Canyon and Vicinity, California. Bathymetry data are provided as separate grids depending on the mapping resolution. Data collected at shallower depths by the U.S. Geological Survey (USGS) and California State University, Monterey Bay (CSUMB) have a spatial resolution of 2 m per pixel, whereas data collected at deeper depths by the Monterey Bay Aquarium Research Institute (MBARI) have a spatial resolution of 5-m per pixel. This metadata file describes the 5-m data collected by MBARI and processed by the USGS. The raster data file is included in "BathymetryB_5m_MontereyCanyon.zip," which is accessible from https://doi.org/10.5066/F7XD0ZQ4. These data accompany the pamphlet and map sheets of Dartnell, P., Maier, K.L., Erdey, M.D., Dieter, B.E., Golden, N.E., Johnson, S.Y., Hartwell, S.R., Cochrane, G.R., Ritchie, A.C., Finlayson, D.P., Kvitek, R.G., Sliter, R.W., Greene, H.G., Davenport, C.W., Endris, C.A., and Krigsman, L.M. (P. Dartnell and S.A. Cochran, eds.), 2016, California State Waters Map Series—Monterey Canyon and Vicinity, California: U.S. Geological Survey Open-File Report 2016–1072, 48 p., 10 sheets, scale 1:24,000, https://doi.org/10.3133/ofr20161072.
+
+      The 2-m and 5-m bathymetry and shaded-relief maps of Monterey Canyon and Vicinity, California, were generated from data collected between 1998 and 2014 using a combination of 30-kHz Simrad EM-300 and 200-kHz/400-kHz Reson 7125 multibeam echosounders, as well as 234-kHz and 468-kHz SEA SWATHplus bathymetric sidescan-sonar systems. The mapping missions collected bathymetry data from about the 10-m isobath to beyond the 3-nautical-mile limit of California's State Waters. NOTE: The horizontal datum of this bathymetry data (NAD83) differs from the horizontal datum of other layers in this data release (WGS84).
+    Purpose: These data are intended for science researchers, students, policy makers, and the general public. These data can be used with geographic information systems or other software.
+  Time_Period_of_Content:
+    Time_Period_Information:
+      Range_of_Dates/Times:
+        Beginning_Date: 1998
+        Ending_Date: 2014
+    Currentness_Reference: ground condition
+  Status:
+    Progress: Complete
+    Maintenance_and_Update_Frequency: As needed
+  Spatial_Domain:
+    Bounding_Coordinates:
+      West_Bounding_Coordinate: -122.06
+      East_Bounding_Coordinate: -121.74
+      North_Bounding_Coordinate: 36.84
+      South_Bounding_Coordinate: 36.68
+  Keywords:
+    Theme:
+      Theme_Keyword_Thesaurus: USGS Metadata Identifier
+      Theme_Keyword: USGS:556f8b8ae4b0d9246a9fd0b4
+    Theme:
+      Theme_Keyword_Thesaurus: Global Change Master Directory (GCMD)
+      Theme_Keyword: Seafloor Topography
+    Theme:
+      Theme_Keyword_Thesaurus: Data Categories for Marine Planning
+      Theme_Keyword: distributions
+      Theme_Keyword: physical habitats and geomorphology
+    Theme:
+      Theme_Keyword_Thesaurus: Marine Realms Information Bank (MRIB) keywords
+      Theme_Keyword: seabed
+    Theme:
+      Theme_Keyword_Thesaurus: USGS Thesaurus
+      Theme_Keyword: bathymetry
+      Theme_Keyword: multibeam sonar
+      Theme_Keyword: image mosaics
+      Theme_Keyword: interferometric sonar
+      Theme_Keyword: marine geophysics
+      Theme_Keyword: bathymetry measurement
+      Theme_Keyword: sea-floor characteristics
+      Theme_Keyword: maps and atlases
+      Theme_Keyword: geospatial datasets
+    Theme:
+      Theme_Keyword_Thesaurus: None
+      Theme_Keyword: U.S. Geological Survey
+      Theme_Keyword: USGS
+      Theme_Keyword: Coastal and Marine Geology Program
+      Theme_Keyword: CMGP
+      Theme_Keyword: Pacific Coastal and Marine Science Center
+      Theme_Keyword: PCMSC
+    Theme:
+      Theme_Keyword_Thesaurus: Coastal and Marine Ecological Classification Standard (CMECS)
+      Theme_Keyword: Marine Nearshore Subtidal
+      Theme_Keyword: Marine Offshore Subtidal
+      Theme_Keyword: Transform Continental Margin
+      Theme_Keyword: Continental/Island Shelf
+      Theme_Keyword: Rock Substrate
+      Theme_Keyword: Unconsolidated Mineral Substrate
+    Theme:
+      Theme_Keyword_Thesaurus: ISO 19115 Topic Category
+      Theme_Keyword: geoscientificInformation
+      Theme_Keyword: environment
+      Theme_Keyword: oceans
+      Theme_Keyword: imageryBaseMapsEarthCover
+    Place:
+      Place_Keyword_Thesaurus: Geographic Names Information System (GNIS)
+      Place_Keyword: Pacific Ocean
+      Place_Keyword: State of California
+      Place_Keyword: Moss Landing
+      Place_Keyword: Monterey County
+    Place:
+      Place_Keyword_Thesaurus: Coastal and Marine Ecological Classification Standard (CMECS)
+      Place_Keyword: Northern California Ecoregion
+  Access_Constraints: No access constraints
+  Use_Constraints: USGS-authored or produced data and information are in the public domain from the U.S. Government and are freely redistributable with proper metadata and source attribution. These data are marked with a Creative Commons CC0 1.0 Universal License. Please recognize and acknowledge the U.S. Geological Survey and California State University, Monterey Bay, Seafloor Mapping Lab as the originator(s) of the dataset and in products derived from these data. This information is not intended for navigation purposes.
+  Point_of_Contact:
+    Contact_Information:
+      Contact_Organization_Primary:
+        Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+        Contact_Person: PCMSC Science Data Coordinator
+      Contact_Address:
+        Address_Type: mailing and physical
+        Address: 2885 Mission Street
+        City: Santa Cruz
+        State_or_Province: CA
+        Postal_Code: 95060-5792
+        Country: US
+      Contact_Voice_Telephone: 831-427-4747
+      Contact_Electronic_Mail_Address: pcmsc_data@usgs.gov
+  Browse_Graphic:
+    Browse_Graphic_File_Name: https://cmgds.marine.usgs.gov/data/csmp/MontereyCanyon/thumbs/BathymetryB_5m_MontereyCanyon.jpg
+    Browse_Graphic_File_Description: Bathymetry map of Monterey Canyon and Vicinity.
+    Browse_Graphic_File_Type: JPEG
+  Cross_Reference:
+    Citation_Information:
+      Originator: Peter Dartnell
+      Originator: Katherine L. Maier
+      Originator: Mercedes D. Erdey
+      Originator: Nadine E. Golden
+      Originator: Bryan E. Dieter
+      Originator: Nadine E. Golden
+      Originator: Samuel Y. Johnson
+      Originator: Stephen R. Hartwell
+      Originator: Guy R. Cochrane
+      Originator: Andrew C. Ritchie
+      Originator: David P. Finlayson
+      Originator: Rikk G. Kvitek
+      Originator: Ray W. Sliter
+      Originator: H. Gary Greene
+      Originator: Clifton W. Davenport
+      Originator: Charles A. Endris
+      Originator: Lisa M. Krigsman
+      Publication_Date: 2012
+      Title: California State Waters Map Series--Monterey Canyon and Vicinity, California
+      Geospatial_Data_Presentation_Form: pamphlet and map sheets
+      Series_Information:
+        Series_Name: Open-File Report
+        Issue_Identification: 2016-1072
+      Publication_Information:
+        Publication_Place: Reston, VA
+        Publisher: U.S. Geological Survey
+      Online_Linkage: https://doi.org/10.3133/ofr20161072
+Data_Quality_Information:
+  Attribute_Accuracy:
+    Attribute_Accuracy_Report: Not applicable for raster data.
+  Logical_Consistency_Report: Unspecified
+  Completeness_Report: Complete
+  Positional_Accuracy:
+    Horizontal_Positional_Accuracy:
+      Horizontal_Positional_Accuracy_Report: Estimated to be no less than 5 m, owing to water depth and total propagated uncertainties of the mapping systems, which include sonar system, position and motion compensation system, and navigation, as well as data processing that includes sounding cleaning, gridding, and datum transformations.
+    Vertical_Positional_Accuracy:
+      Vertical_Positional_Accuracy_Report: Estimated to be no less than 20 cm, owing to water depth and total propagated uncertainties of the mapping systems, which include sonar system, position and motion compensation system, and navigation, as well as data processing that includes sounding cleaning, gridding, and datum transformations.
+  Lineage:
+    Process_Step:
+      Process_Description: During the MBARI mapping mission an Applied Analytic POS MV (Position and Orientation System for Marine Vessels) was used to accurately position the vessel and account for vessel motion with navigational input from a kinematic GPS system. Soundings were corrected for variations in water-column sound velocity using data from a SeaBird CTD and Sippican T5 expendable bathythermographs. The USGS downloaded the original MBARI survey line files from the National Geophysical Data Center (NGDC) on-line bathymetry server (http://www.ngdc.noaa.gov/mgg/bathymetry/relief.html). Using MB-Systems, depth values were extracted from the survey line files and exported as one overall XYZ file. The XYZ file was gridded at 5-m spatial resolution in Fledermaus software (QPS), converted to an ASCIIRaster file, and imported into a geographic information system (GIS). The grid was clipped to the Monterey Canyon and Vicinity map boundary.
+      Process_Date: 2014
+      Process_Contact:
+        Contact_Information:
+          Contact_Person_Primary:
+            Contact_Person: Peter Dartnell
+            Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+          Contact_Position: Physical Scientist
+          Contact_Address:
+            Address_Type: mailing and physical address
+            Address: 2885 Mission St.
+            City: Santa Cruz
+            State_or_Province: CA
+            Postal_Code: 95060-5792
+            Country: USA
+          Contact_Voice_Telephone: (831) 460-7415
+          Contact_Electronic_Mail_Address: pdartnell@usgs.gov
+    Process_Step:
+      Process_Description: Metadata was modified to bring up to current USGS PCMSC standards. Information for accompanying Open-File Report added to Abstract and Cross Reference sections. Point of Contact information was updated. Keywords were added and refined. Details about different Network Resource Name links was given in the Access Instructions section. Minor typos were corrected. No data information was changed.
+      Process_Date: 20181127
+      Process_Contact:
+        Contact_Information:
+          Contact_Person_Primary:
+            Contact_Person: Susan A Cochran
+            Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+          Contact_Address:
+            Address_Type: mailing and physical
+            Address: 2885 Mission St.
+            City: Santa Cruz
+            State_or_Province: CA
+            Postal_Code: 95060
+            Country: United States
+          Contact_Voice_Telephone: 831-460-7545
+          Contact_Electronic_Mail_Address: scochran@usgs.gov
+    Process_Step:
+      Process_Description: Edited metadata to add keywords section with USGS persistent identifier as theme keyword. No data were changed.
+      Process_Date: 20201019
+      Process_Contact:
+        Contact_Information:
+          Contact_Organization_Primary:
+            Contact_Organization: U.S. Geological Survey
+            Contact_Person: VeeAnn A. Cross
+          Contact_Position: Marine Geologist
+          Contact_Address:
+            Address_Type: Mailing and Physical
+            Address: 384 Woods Hole Road
+            City: Woods Hole
+            State_or_Province: MA
+            Postal_Code: 02543-1598
+          Contact_Voice_Telephone: 508-548-8700 x2251
+          Contact_Facsimile_Telephone: 508-457-2310
+          Contact_Electronic_Mail_Address: vatnipp@usgs.gov
+    Process_Step:
+      Process_Description: Performed minor edits to the metadata to correct typos. No data were changed
+      Process_Date: 20220405
+      Process_Contact:
+        Contact_Information:
+          Contact_Organization_Primary:
+            Contact_Organization: U.S. Geological Survey
+            Contact_Person: Susan A. Cochran
+          Contact_Position: Geologist
+          Contact_Address:
+            Address_Type: Mailing and Physical
+            Address: 2885 Mission Street
+            City: Santa Cruz
+            State_or_Province: CA
+            Postal_Code: 95060
+          Contact_Voice_Telephone: 831-460-7545
+          Contact_Electronic_Mail_Address: scochran@usgs.gov
+    Process_Step:
+      Process_Description: Due to new system requirements from the ScienceBase data release modernization project, these data were migrated from ScienceBase to the Coastal and Marine Geoscience Data System (CMGDS). Online links and distributor contacts were updated accordingly. Other minor edits were made to meet current metadata best practices. The metadata available from a harvester may supersede metadata bundled within a download file. Users are advised to compare the metadata dates to determine which metadata file is most recent. No data were changed.
+      Process_Date: 20260505
+      Process_Contact:
+        Contact_Information:
+          Contact_Organization_Primary:
+            Contact_Organization: U.S. Geological Survey
+            Contact_Person: Manda Au
+          Contact_Position: Data Management Specialist
+          Contact_Address:
+            Address_Type: Mailing and Physical
+            Address: 2885 Mission Street
+            City: Santa Cruz
+            State_or_Province: CA
+            Postal_Code: 95060
+          Contact_Voice_Telephone: 831-460-7575
+          Contact_Electronic_Mail_Address: mau@usgs.gov
+Spatial_Data_Organization_Information:
+  Direct_Spatial_Reference_Method: Raster
+  Raster_Object_Information:
+    Raster_Object_Type: Grid Cell
+    Row_Count: 3534
+    Column_Count: 5842
+    Vertical_Count: 1
+Spatial_Reference_Information:
+  Horizontal_Coordinate_System_Definition:
+    Planar:
+      Grid_Coordinate_System:
+        Grid_Coordinate_System_Name: Universal Transverse Mercator
+        Universal_Transverse_Mercator:
+          UTM_Zone_Number: 10
+          Transverse_Mercator:
+            Scale_Factor_at_Central_Meridian: 0.9996
+            Longitude_of_Central_Meridian: -123.00000
+            Latitude_of_Projection_Origin: 0.00000
+            False_Easting: 500000.0
+            False_Northing: 0.00
+      Planar_Coordinate_Information:
+        Planar_Coordinate_Encoding_Method: coordinate pair
+        Coordinate_Representation:
+          Abscissa_Resolution: 5.0
+          Ordinate_Resolution: 5.0
+        Planar_Distance_Units: Meters
+    Geodetic_Model:
+      Horizontal_Datum_Name: NAD83
+      Ellipsoid_Name: GRS80
+      Semi-major_Axis: 6378137.00
+      Denominator_of_Flattening_Ratio: 298.257223563
+  Vertical_Coordinate_System_Definition:
+    Altitude_System_Definition:
+      Altitude_Datum_Name: North American Vertical Datum of 1988
+      Altitude_Resolution: 2.0
+      Altitude_Distance_Units: meters
+      Altitude_Encoding_Method: Attribute values
+Entity_and_Attribute_Information:
+  Detailed_Description:
+    Entity_Type:
+      Entity_Type_Label: Value
+      Entity_Type_Definition: BathymetryB [5m] depth value
+      Entity_Type_Definition_Source: ESRI
+    Attribute:
+      Attribute_Label: VALUE
+      Attribute_Definition: Bathymetry depth value
+      Attribute_Definition_Source: ESRI
+      Attribute_Domain_Values:
+        Range_Domain:
+          Range_Domain_Minimum: -1747.18
+          Range_Domain_Maximum: -1.45
+          Attribute_Units_of_Measure: meters
+  Overview_Description:
+    Entity_and_Attribute_Overview:
+      The complete 5-m resolution bathymetry grid for Monterey Canyon and Vicinity, California were originally archived as an ESRI grid with the following attributes. NOTE: the horizontal datum of the bathymetry data (NAD83) differs from the horizontal datum of other layers in this data release (WGS84).
+
+      >Cell size = 5.0
+      >Number of rows = 3534
+      >Number of columns = 5842
+      >
+      >Data type = floating point
+      >
+      >Boundary
+      >Xmin = 583530
+      >Xmax = 612740
+      >Ymin = 4060670
+      >Ymax = 4078340
+      >
+      >Statistics
+      >Minimum value = -1747.18
+      >Maximum value = -1.45
+      >Mean = -417.44
+      >Standard deviation = 393.27
+      >
+      >Coordinate system description
+      >Projection  UTM
+      >Zone  10
+      >Datum  NAD83
+      >Vertical Datum  NAVD88
+      >Units  meter
+    Entity_and_Attribute_Detail_Citation: none
+Distribution_Information:
+  Distributor:
+    Contact_Information:
+      Contact_Organization_Primary:
+        Contact_Organization: U.S. Geological Survey - CMGDS
+      Contact_Address:
+        Address_Type: mailing and physical
+        Address: 2885 Mission Street
+        City: Santa Cruz
+        State_or_Province: CA
+        Postal_Code: 95060
+        Country: USA
+      Contact_Voice_Telephone: 1-831-427-4747
+      Contact_Electronic_Mail_Address: pcmsc_data@usgs.gov
+  Resource_Description: The .zip file includes the .tfw, .tif, .tif.aux.xml, and .tif.ovr, files, as well as FGDC-compliant metadata for the BathymetryB [5m] data layer in the Monterey Canyon and Vicinity region of California.
+  Distribution_Liability: Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data on any other system or for general or scientific purposes, nor shall the act of distribution constitute any such warranty.
+  Standard_Order_Process:
+    Digital_Form:
+      Digital_Transfer_Information:
+        Format_Name: TIFF
+        Format_Version_Number: ArcMap (version 10.0, ESRI , 2011)
+        Format_Specification: Raster data layer is registered TIFF image in the UTM Zone 10 coordinate system with datum NAD83.
+        Format_Information_Content: The .zip file for the TIFF image includes the image (.tif), the world registration file (.tfw), and the text (.txt) and XML (.tif.xml) versions of the metadata for the BathymetryB [5m] data layer of Monterey Canyon and Vicinity, California.
+        File_Decompression_Technique: WinZip
+        Transfer_Size: 46.8
+      Digital_Transfer_Option:
+        Online_Option:
+          Computer_Contact_Information:
+            Network_Address:
+              Network_Resource_Name: https://doi.org/10.5066/F7XD0ZQ4
+              Network_Resource_Name: https://doi.org/10.3133/ds781
+          Access_Instructions: Data can be downloaded using the Network Resource links. The first link is a landing page on which all of the downloadable data for a particular region are listed. The second link is a landing page for the entire data catalog.
+    Fees: none
+  Technical_Prerequisites: The downloadable data file has been compressed with the "zip" command and can be unzipped with Winzip (or other tool) on Windows systems. To utilize these data, the user must have software capable of uncompressing the WinZip file and importing and viewing an Esri ArcMap TIFF. Users should download the ArcGIS Project File, MontereyCanyonGIS.mxd.zip, a compressed (with the "zip" command) version of the ArcMap document (.mxd) that has all the data layers loaded in the table of contents for "Monterey Canyon" and has all the data symbolized as on the data release map sheets. Download and save this ArcGIS project file, including all data layers, to the directory the user has created for this GIS.
+Metadata_Reference_Information:
+  Metadata_Date: 20260505
+  Metadata_Contact:
+    Contact_Information:
+      Contact_Organization_Primary:
+        Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+        Contact_Person: PCMSC Science Data Coordinator
+      Contact_Address:
+        Address_Type: mailing and physical
+        Address: 2885 Mission Street
+        City: Santa Cruz
+        State_or_Province: CA
+        Postal_Code: 95060-5792
+        Country: US
+      Contact_Voice_Telephone: 831-427-4747
+      Contact_Electronic_Mail_Address: pcmsc_data@usgs.gov
+  Metadata_Standard_Name: Content Standard for Digital Geospatial Metadata
+  Metadata_Standard_Version: FGDC-STD-001-1998
+  Metadata_Time_Convention: universal time
