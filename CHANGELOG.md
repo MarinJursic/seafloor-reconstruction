@@ -1,5 +1,9 @@
 # Release history
 
+## 2.1.2 · 2026-12-08
+
+The README now opens with a silent, text-free loop of the canyon. Three strips disappear, fill with ridge predictions and reveal their reconstruction errors.
+
 ## 2.1.1 · 2026-12-08
 
 The four layer controls now have 44 px touch targets on phones, including 320 px screens.

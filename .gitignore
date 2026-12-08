@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 outputs/*.zip
 outputs/SHA256SUMS
+outputs/.showcase-*/

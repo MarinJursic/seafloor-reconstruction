@@ -76,6 +76,7 @@ export class TerrainView {
     this.state = state;
     this.flat = host.querySelector(".flat");
     this.web = host.querySelector(".web");
+    this.showProfile = Boolean(host.querySelector(".pin-a"));
     this.az = 0.59;
     this.pitch = 0.53;
     this.zoom = 1;
@@ -127,7 +128,7 @@ export class TerrainView {
       mode: { value: 0 },
       limits: { value: new THREE.Vector2(...depthRange) },
       bands: { value: [] },
-      profile: { value: profileColumn },
+      profile: { value: this.showProfile ? profileColumn : -1 },
       ve: { value: 1 },
       datum: { value: midDepth },
     };
@@ -344,7 +345,7 @@ export class TerrainView {
       ctx.lineWidth = 1.3;
       ctx.setLineDash([3, 3]);
       for (let r = 0; r < rows - 1; r++)
-        if (layer !== "mask" || !this.data.mask[r]) {
+        if (this.showProfile && (layer !== "mask" || !this.data.mask[r])) {
           ctx.beginPath();
           ctx.moveTo(...point(r, profileColumn));
           ctx.lineTo(...point(r + 1, profileColumn));
@@ -356,8 +357,9 @@ export class TerrainView {
       [".pin-b", rows - 1],
       [".cursor", row],
     ]) {
-      const el = this.host.querySelector(sel),
-        [x, y] = point(r, profileColumn);
+      const el = this.host.querySelector(sel);
+      if (!el) continue;
+      const [x, y] = point(r, profileColumn);
       el.style.left = x + "px";
       el.style.top = y + "px";
       el.hidden =
@@ -367,8 +369,11 @@ export class TerrainView {
         y < 4 ||
         y > h - 4;
     }
-    document.querySelector(".north-arrow").style.transform =
-      `rotate(${view === "flat" ? 0 : Math.atan2(Math.sin(this.az), Math.cos(this.az) * Math.sin(this.pitch))}rad)`;
+    const north = document.querySelector(".north-arrow");
+    if (north) {
+      north.style.transform =
+        `rotate(${view === "flat" ? 0 : Math.atan2(Math.sin(this.az), Math.cos(this.az) * Math.sin(this.pitch))}rad)`;
+    }
   }
   events() {
     let drag;

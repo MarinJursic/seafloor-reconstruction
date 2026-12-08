@@ -46,4 +46,4 @@ npm run record
 python scripts/package_release.py
 ~~~
 
-Recording also requires FFmpeg with libx264 and GIF support. Set FFMPEG to its executable path if it is outside PATH. The recorder drives the actual browser controls and encodes a silent MP4 plus a smaller animated README preview. Packaging writes the HTML, ZIP and SHA-256 checksums to outputs.
+Recording also requires FFmpeg with libx264 and GIF support. Set FFMPEG to its executable path if it is outside PATH. The recorder uses the explorer’s terrain renderer, 320 m strip mask and ridge predictions to make an 11-second film. Wipes reveal the survey, gaps and reconstruction at a fixed camera angle. A dissolve compares the reconstruction with its error map. The MP4 and the animated README preview contain only the terrain. Packaging writes the HTML, ZIP and SHA-256 checksums to outputs.
