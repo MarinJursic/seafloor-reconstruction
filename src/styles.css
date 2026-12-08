@@ -1262,3 +1262,122 @@ th:first-child {
     width: 11px;
   }
 }
+
+.research-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#transfer-study {
+  width: min(670px, calc(100% - 24px));
+}
+.study-controls,
+.study-stats {
+  display: flex;
+  gap: 14px;
+  margin: 18px 0 10px;
+}
+.study-controls label {
+  flex: 1;
+  min-width: 0;
+  color: #c2d0db;
+  font-size: 12px;
+}
+.study-controls select {
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+}
+.study-stats {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+.study-stats div {
+  flex: 1;
+}
+.study-stats span,
+.sample-label,
+#study-reading,
+.study-key {
+  font-size: 12px;
+  color: #c2d0db;
+}
+.study-stats strong {
+  display: block;
+  font-size: 25px;
+  padding-top: 4px;
+  font-weight: 550;
+}
+.study-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.study-key span:before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  border-top: 2px solid #ecf1f5;
+  margin: 0 5px 3px 0;
+}
+.study-key span:nth-child(2):before {
+  border-top: 2px dashed #a9bdcd;
+}
+.study-key span:nth-child(3):before {
+  border-color: #f0bd73;
+}
+.section-plot {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+}
+#study-sample {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+}
+#study-reading {
+  display: block;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+#transfer-study caption {
+  text-align: left;
+  padding-bottom: 6px;
+  line-height: 1.6;
+}
+#transfer-study .selected-method > * {
+  color: #ffd697;
+}
+@media (max-width: 500px) {
+  #transfer-study .notes-body {
+    padding: 16px;
+  }
+  .study-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .study-controls label:first-child {
+    flex-basis: 100%;
+  }
+  #transfer-study th,
+  #transfer-study td {
+    font-size: 10px;
+    padding: 8px 2px;
+  }
+}
+
+.study-axis-label {
+  color: var(--sub);
+  font: 11px var(--mono);
+  margin-bottom: 6px;
+}
+.study-controls select {
+  background: #1b2b38;
+  color: var(--ink);
+  border: 1px solid #465765;
+  border-radius: 4px;
+  padding: 7px 5px;
+}

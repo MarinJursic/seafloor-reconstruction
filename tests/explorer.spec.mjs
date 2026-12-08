@@ -205,3 +205,49 @@ test("context loss switches a live terrain view to the flat map", async ({
   await page.locator('[data-layer="error"]').click();
   await expect(page.locator("#legend-title")).toHaveText("Absolute error (m)");
 });
+
+test("external controls match the frozen survey scores and accessible profile", async ({
+  page,
+}) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  const study = dataset("transfer");
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Transfer study" });
+  await trigger.click();
+  const panel = page.getByRole("dialog", { name: "Transfer study" });
+  for (const site of ["hueneme", "halfmoon"]) {
+    await panel.getByLabel("Survey", { exact: true }).selectOption(site);
+    for (const axis of ["EW", "NS"]) {
+      await panel.getByLabel("Strip direction").selectOption(axis);
+      for (const width of ["80", "160", "320"]) {
+        await panel.getByLabel("Gap width").selectOption(width);
+        const key = [site, axis, width].join("-");
+        const scenario = study.scenarios[key];
+        await expect(panel.locator("#study-mae")).toHaveText(
+          scenario.metrics.ensemble.mae.toFixed(2) + " m",
+        );
+        await expect(panel.locator("#study-coverage")).toHaveText(
+          (100 * scenario.intervals["0.9"].coverage).toFixed(1) + "%",
+        );
+        await expect(panel.locator("tbody tr")).toHaveCount(8);
+        const slider = panel.getByRole("slider");
+        await slider.focus();
+        await page.keyboard.press("Home");
+        const index = study.examples[key].bands[0][0];
+        await expect(panel.locator("output")).toContainText(
+          "reference " + study.examples[key].reference[index].toFixed(2) + " m",
+        );
+      }
+    }
+  }
+  await page.setViewportSize({ width: 320, height: 760 });
+  expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  const audit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(audit.violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});

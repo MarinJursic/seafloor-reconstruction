@@ -8,3 +8,5 @@ __pycache__/
 .DS_Store
 test-results/
 playwright-report/
+outputs/*.zip
+outputs/SHA256SUMS

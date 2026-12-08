@@ -1,0 +1,159 @@
+{
+  "calibration": {
+    "product": "MontereyCanyon",
+    "url": "https://cmgds.marine.usgs.gov/data/csmp/MontereyCanyon/data/BathymetryB_5m_MontereyCanyon.zip",
+    "archiveSha256": "7e785252eadee91f80a3f11c8e7b24a69842beb039367bbfd015ac642a0f2855",
+    "member": "BathymetryB_5m_MontereyCanyon/BathymetryB_5m_MontereyCanyon.tif",
+    "crs": "EPSG:26910",
+    "nativeSpacing": 5.0,
+    "eligibleTiles": 15,
+    "windows": [
+      {
+        "row": 1344,
+        "col": 3136,
+        "sourceSide": 384,
+        "bounds": [
+          599210.0,
+          4069700.0,
+          601130.0,
+          4071620.0
+        ]
+      },
+      {
+        "row": 2688,
+        "col": 0,
+        "sourceSide": 384,
+        "bounds": [
+          583530.0,
+          4062980.0,
+          585450.0,
+          4064900.0
+        ]
+      },
+      {
+        "row": 448,
+        "col": 1344,
+        "sourceSide": 384,
+        "bounds": [
+          590250.0,
+          4074180.0,
+          592170.0,
+          4076100.0
+        ]
+      },
+      {
+        "row": 3136,
+        "col": 1792,
+        "sourceSide": 384,
+        "bounds": [
+          592490.0,
+          4060740.0,
+          594410.0,
+          4062660.0
+        ]
+      }
+    ],
+    "sha256": "31501c7e60b9d7077c9bb66ab305bfc743476a2ae637442577340326937dff23"
+  },
+  "hueneme": {
+    "product": "HuenemeCanyon",
+    "url": "https://pubs.usgs.gov/ds/781/HuenemeCanyon/data/Bathymetry_HuenemeCanyon.zip",
+    "archiveSha256": "23df1ce54f0fe40959b0aa4237efe239261ecdf9e0221a0677853b150f9e1ba5",
+    "member": "Bathymetry_HuenemeCanyon/Bathymetry_HuenemeCanyon.tif",
+    "crs": "EPSG:32611",
+    "nativeSpacing": 2.0,
+    "eligibleTiles": 6,
+    "windows": [
+      {
+        "row": 4480,
+        "col": 4480,
+        "sourceSide": 960,
+        "bounds": [
+          293585.0,
+          3778091.0,
+          295505.0,
+          3780011.0
+        ]
+      },
+      {
+        "row": 7840,
+        "col": 7840,
+        "sourceSide": 960,
+        "bounds": [
+          300305.0,
+          3771371.0,
+          302225.0,
+          3773291.0
+        ]
+      },
+      {
+        "row": 6720,
+        "col": 3360,
+        "sourceSide": 960,
+        "bounds": [
+          291345.0,
+          3773611.0,
+          293265.0,
+          3775531.0
+        ]
+      },
+      {
+        "row": 6720,
+        "col": 6720,
+        "sourceSide": 960,
+        "bounds": [
+          298065.0,
+          3773611.0,
+          299985.0,
+          3775531.0
+        ]
+      },
+      {
+        "row": 5600,
+        "col": 3360,
+        "sourceSide": 960,
+        "bounds": [
+          291345.0,
+          3775851.0,
+          293265.0,
+          3777771.0
+        ]
+      },
+      {
+        "row": 6720,
+        "col": 7840,
+        "sourceSide": 960,
+        "bounds": [
+          300305.0,
+          3773611.0,
+          302225.0,
+          3775531.0
+        ]
+      }
+    ],
+    "sha256": "d60d459ba7f7160a0ac6516815d948ebda1ae03e00c0545f9309d014ec2bba4f"
+  },
+  "halfmoon": {
+    "product": "OffshoreHalfMoonBay",
+    "url": "https://pubs.usgs.gov/ds/781/OffshoreHalfMoonBay/data/Bathymetry_OffshoreHalfMoonBay.zip",
+    "archiveSha256": "a795d1dc482a0c81d5a12d8680554b9f37acb64241864d4772906912bfa53d27",
+    "member": "Bathymetry_OffshoreHalfMoonBay.tif",
+    "crs": "EPSG:26910",
+    "nativeSpacing": 2.0,
+    "eligibleTiles": 1,
+    "windows": [
+      {
+        "row": 4480,
+        "col": 4480,
+        "sourceSide": 960,
+        "bounds": [
+          544560.0000002164,
+          4144859.9998898366,
+          546480.0000002164,
+          4146779.9998898366
+        ]
+      }
+    ],
+    "sha256": "74bd7fa61d2f3673754bd10a13b2555db8be7a09577ca4389bdf2debb9763be7"
+  }
+}

@@ -1,0 +1,316 @@
+Metadata:
+  Identification_Information:
+    Citation:
+      Citation_Information:
+        Originator: Peter Dartnell
+        Originator: Eleyne L. Phillips
+        Originator: Andrew C. Ritchie
+        Originator: Rikk G. Kvitek
+        Originator: Samuel Y. Johnson
+        Publication_Date: 2012
+        Title: Bathymetry--Hueneme Canyon and Vicinity, California
+        Edition: 1.0
+        Geospatial_Data_Presentation_Form: GeoTiff
+        Series_Information:
+          Series_Name: Data Series
+          Issue_Identification: DS 781
+        Publication_Information:
+          Publication_Place: Reston, VA
+          Publisher: U.S. Geological Survey
+        Online_Linkage: https://pubs.usgs.gov/ds/781/
+        Online_Linkage: https://pubs.usgs.gov/ds/781/HuenemeCanyon/data_catalog_HuenemeCanyon.html
+        Online_Linkage: https://pubs.usgs.gov/ds/781/HuenemeCanyon/data/Bathymetry_HuenemeCanyon.zip
+        Larger_Work_Citation:
+          Citation_Information:
+            Originator: Nadine E. Golden
+            Publication_Date: 2013
+            Title: California State Waters Map Series Data Catalog
+            Geospatial_Data_Presentation_Form: database
+            Series_Information:
+              Series_Name: Data Series
+              Issue_Identification: DS 781
+            Publication_Information:
+              Publication_Place: Reston, VA
+              Publisher: U.S. Geological Survey
+            Online_Linkage: https://pubs.usgs.gov/ds/781/
+            Online_Linkage: https://pubs.usgs.gov/ds/781/HuenemeCanyon/data_catalog_HuenemeCanyon.html
+    Description:
+      Abstract:
+        This part of DS 781 presents data for the bathymetry map of the Hueneme Canyon and Vicinity map area, California. The raster data file for the bathymetry map is included in "Bathymetry_HuenemeCanyon.zip," which is accessible from https://pubs.usgs.gov/ds/781/HuenemeCanyon/data_catalog_HuenemeCanyon.html. These data accompany the pamphlet and map sheets of Johnson, S.Y., Dartnell, P., Cochrane, G.R., Golden, N.E., Phillips, E.L., Ritchie, A.C., Kvitek, R.G., Greene, H.G., Krigsman, L.M., Endris, C.A., Clahan, K.B., Sliter, R.W., Wong, F.L., Yoklavich, M.M., and Normark, W.R. (S.Y. Johnson, ed.), 2012, California State Waters Map Series—-Hueneme Canyon and Vicinity, California: U.S. Geological Survey Scientific Investigations Map 3225, 41 p., 12 sheets, scale 1:24,000, https://pubs.usgs.gov/sim/3225/.
+
+        The bathymetry map of the Hueneme Canyon and Vicinity map area, California, was generated from bathymetry data collected by California State University, Monterey Bay, Seafloor Mapping Lab (CSUMB), by the U.S. Geological Survey (USGS), and by Fugro Pelagos for the U.S. Army Corps of Engineers (USACE) Joint Lidar Bathymetry Technical Center of Expertise. Most of the offshore area was mapped by CSUMB in the summers of 2006 and 2007, using a 244-kHz Reson 8101 multibeam echosounder. The far northern part of the offshore area was mapped by the USGS in 2006, using a 117-kHz SEA (AP) Ltd. SWATHplus-M phase-differencing sidescan sonar. The nearshore bathymetry and coastal topography were mapped for USACE by Fugro Pelagos in 2009, using the SHOALS-1000T bathymetric-lidar and Leica ALS60 topographic-lidar systems. All these mapping missions combined to collect bathymetry from the 0-m isobath to beyond the 3-nautical-mile limit of California's State Waters.
+      Purpose: These data are intended for science researchers, students, policy makers, and the general public. These data can be used with geographic information systems or other software to identify bathymetric features.
+      Supplemental_Information:
+        Additional information about the field activities from which these data were derived is available online at:
+
+        https://cmgds.marine.usgs.gov/fan_info.php?fan=Z206SC
+
+        Any use of trade, product, or firm names is for descriptive purposes only and does not imply endorsement by the U.S. Government.
+
+        Although this Federal Geographic Data Committee-compliant metadata file is intended to document the data set in nonproprietary form, as well as in Esri format, this metadata file may include some Esri-specific terminology.
+    Time_Period_of_Content:
+      Time_Period_Information:
+        Range_of_Dates/Times:
+          Beginning_Date: 2006
+          Ending_Date: 2009
+      Currentness_Reference: ground condition
+    Status:
+      Progress: Complete
+      Maintenance_and_Update_Frequency: As needed
+    Spatial_Domain:
+      Bounding_Coordinates:
+        West_Bounding_Coordinate: -119.338007
+        East_Bounding_Coordinate: -119.139569
+        North_Bounding_Coordinate: 34.223097
+        South_Bounding_Coordinate: 34.058099
+    Keywords:
+      Theme:
+        Theme_Keyword_Thesaurus: Global Change Master Directory (GCMD)
+        Theme_Keyword: Bathymetry
+        Theme_Keyword: Seafloor Topography
+      Theme:
+        Theme_Keyword_Thesaurus: Data Categories for Marine Planning
+        Theme_Keyword: Bathymetry and Elevation
+      Theme:
+        Theme_Keyword_Thesaurus: Marine Realms Information Bank (MRIB) keywords
+        Theme_Keyword: seabed
+        Theme_Keyword: multibeam echo sounder
+        Theme_Keyword: sidescan sonar
+      Theme:
+        Theme_Keyword_Thesaurus: USGS Thesaurus
+        Theme_Keyword: bathymetry
+        Theme_Keyword: bathymetry measurement
+        Theme_Keyword: sea-floor characteristics
+        Theme_Keyword: sonar methods
+        Theme_Keyword: image mosaics
+        Theme_Keyword: marine geophysics
+        Theme_Keyword: lidar
+        Theme_Keyword: maps and atlases
+        Theme_Keyword: geospatial datasets
+      Theme:
+        Theme_Keyword_Thesaurus: None
+        Theme_Keyword: U.S. Geological Survey
+        Theme_Keyword: USGS
+        Theme_Keyword: Coastal and Marine Geology Program
+        Theme_Keyword: CMGP
+        Theme_Keyword: Pacific Coastal and Marine Science Center
+        Theme_Keyword: PCMSC
+      Theme:
+        Theme_Keyword_Thesaurus: Coastal and Marine Ecological Classification Standard (CMECS)
+        Theme_Keyword: Marine Nearshore Subtidal
+        Theme_Keyword: Marine Offshore Subtidal
+        Theme_Keyword: Transform Continental Margin
+        Theme_Keyword: Continental/Island Shelf
+      Theme:
+        Theme_Keyword_Thesaurus: ISO 19115 Topic Category
+        Theme_Keyword: geoscientificinformation
+        Theme_Keyword: imageryBaseMapsEarthCover
+        Theme_Keyword: oceans
+      Place:
+        Place_Keyword_Thesaurus: Geographic Names Information System (GNIS)
+        Place_Keyword: Hueneme Canyon
+        Place_Keyword: Ventura
+        Place_Keyword: Port of Hueneme
+        Place_Keyword: Oxnard
+        Place_Keyword: State of California
+        Place_Keyword: Pacific Ocean
+      Place:
+        Place_Keyword_Thesaurus: Coastal and Marine Ecological Classification Standard (CMECS)
+        Place_Keyword: Southern California Ecoregion
+    Access_Constraints: None
+    Use_Constraints: USGS-authored or produced data and information are in the public domain from the U.S. Government and are freely redistributable with proper metadata and source attribution. Please recognize and acknowledge the U.S. Geological Survey as the originator(s) of the dataset and in products derived from these data. This information is not intended for navigation purposes.
+    Point_of_Contact:
+      Contact_Information:
+        Contact_Organization_Primary:
+          Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+          Contact_Person: PCMSC Science Data Coordinator
+        Contact_Address:
+          Address_Type: mailing and physical
+          Address: 2885 Mission Street
+          City: Santa Cruz
+          State_or_Province: CA
+          Postal_Code: 95060-5792
+          Country: US
+        Contact_Voice_Telephone: 831-427-4747
+        Contact_Electronic_Mail_Address: pcmsc_data@usgs.gov
+    Browse_Graphic:
+      Browse_Graphic_File_Name: https://pubs.usgs.gov/ds/781/HuenemeCanyon/images/Bathymetry_HuenemeCanyon.jpg
+      Browse_Graphic_File_Description: Bathymetry of Hueneme Canyon and Vicinity
+      Browse_Graphic_File_Type: JPEG
+    Native_Data_Set_Environment: Microsoft Windows Server 2008 R2 Version 6.1 (Build 7601) Service Pack 1; ESRI ArcCatalog 10.0
+    Cross_Reference:
+      Citation_Information:
+        Originator: Samuel Y. Johnson
+        Originator: Peter Dartnell
+        Originator: Guy R. Cochrane
+        Originator: Nadine E. Golden
+        Originator: Eleyne L. Phillips
+        Originator: Andrew C. Ritchie
+        Originator: Rikk G. Kvitek
+        Originator: H. Gary Greeene
+        Originator: Lisa M. Krigsman
+        Originator: Charles A. Endris
+        Originator: Kevin B. Clahan
+        Originator: Ray W. Sliter
+        Originator: Florence L. Wong
+        Originator: Mary M. Yoklavich
+        Originator: William R. Normark
+        Publication_Date: 2012
+        Title: California State Waters Map Series--Hueneme Canyon and Vicinity, California
+        Geospatial_Data_Presentation_Form: pamphlet and map sheets
+        Series_Information:
+          Series_Name: Scientific Investigations Map
+          Issue_Identification: 3225
+        Publication_Information:
+          Publication_Place: Reston, VA
+          Publisher: U.S. Geological Survey
+        Online_Linkage: http://pubs.usgs.gov/sim/3225/
+  Data_Quality_Information:
+    Attribute_Accuracy:
+      Attribute_Accuracy_Report: Not applicable for raster data.
+    Logical_Consistency_Report: Unspecified
+    Completeness_Report: Complete
+    Positional_Accuracy:
+      Horizontal_Positional_Accuracy:
+        Horizontal_Positional_Accuracy_Report: 0.5 meters
+      Vertical_Positional_Accuracy:
+        Vertical_Positional_Accuracy_Report: 0.05 percent of the water depth.
+    Lineage:
+      Process_Step:
+        Process_Description: The bathymetry map of the Hueneme Canyon and Vicinity map area in southern California was generated from data collected by California State University, Monterey Bay, Seafloor Mapping Lab (CSUMB), by the U.S. Geological Survey (USGS), and by Fugro Pelagos for the U.S. Army Corps of Engineers (USACE) Joint Lidar Bathymetry Technical Center of Expertise. All these mapping missions combined to collect bathymetry from the 0-m isobath to beyond the 3-nautical-mile limit of California's State Waters. During the CSUMB mapping missions, an Applanix position and motion compensation system (POS/MV) was used to accurately position the vessel during data collection, and it also accounted for vessel motion such as heave, pitch, and roll (position accuracy, +/-2 m; pitch, roll, and heading accuracy, +/-.02 degrees; heave accuracy, +/-5 percent, or 5 cm). NavCom 2050 GPS receiver (CNAV) data were used to account for tidal-cycle fluctuations, and sound-velocity profiles were collected with an Applied Microsystems (AM) SVPlus sound velocimeter. Soundings were corrected for vessel motion using the Applanix POS/MV data, for variations in water-column sound velocity using the AM SVPlus data, and for variations in water height (tides) using vertical-position data from the CNAV receiver. Final XYZ soundings and bathymetric-surface models were referenced to the World Geodetic System of 1984 (WGS 1984) relative to the North American Vertical Datum of 1988 (NAVD 1988). During the USGS mapping mission, GPS data and measurements of vessel motion (heave, pitch, and roll) were combined in a CodaOctopus F180 attitude-and-position system to produce a high-precision vessel-attitude packet. This packet was transmitted to the acquisition software in real time and combined with instantaneous sound-velocity measurements at the transducer head before each ping. The returned samples were projected to the seafloor using a ray-tracing algorithm that works with previously measured sound-velocity profiles. Statistical filters were applied to the raw samples that discriminate the seafloor returns (soundings) from unintended targets in the water column. The original soundings were referenced to the WGS 1984 relative to the MLLW (Mean Lower Low Water) tidal datum, but, through postprocessing using NOAA's VDatum tool, the soundings were transformed to NAVD 1988. Finally, the soundings were converted into a 2-m-resolution bathymetric-surface-model. During the Fugro Pelagos mapping mission that was completed as part of the National Coastal Mapping Program of USACE, the Leica ALS60 topographic-lidar and the SHOALS-1000T bathymetric-lidar systems were mounted on an aircraft that flew survey lines at an altitude of 300 to 400 m (bathymetry) and 300 to 1,200 m (topography), at speeds of between 135 and 185 knots. The ALS60 system collected data at a maximum pulse rate of 200 kHz, and the SHOALS system collected data at 1 kHz. Information on aircraft position, velocity, and acceleration were collected using the Novatel and POS A/V 410 systems (SHOALS) and the onboard GPS/IMU system (ALS60). Aircraft-position data were processed using POSPac software, and the results were combined with the lidar data to produce 3-D positions for each lidar shot. Various commercial and proprietary software packages were used to clean the data, to convert all valid data from ellipsoid to orthometric heights, and to export the data as a series of first-return topography and bathymetry ASCII files. Final grids were provided in geographic coordinates referenced to the NAVD 1988.
+        Process_Date: 2009
+      Process_Step:
+        Process_Description: California State University, Monterey Bay, Seafloor Mapping Lab 2-m-resolution bathymetry data (CSMP survey blocks A - D) within this map were downloaded from http://seafloor.csumb.edu/SFMLwebDATA.htm
+        Process_Date: 2009
+      Process_Step:
+        Process_Description: Topographic - Bathymetric lidar data were provided to the USGS, PCMSC by USACE.
+        Process_Date: 2010
+      Process_Step:
+        Process_Description: Merge all bathymetry data into 2-m-resolution bathymetry grid and clip to the Hueneme Canyon and vicinity, California, map boundary.
+        Process_Date: 2010
+      Process_Step:
+        Process_Description: Metadata was modified to bring up to current USGS PCMSC standards. Information for accompanying Scientific Investigations Report added to Abstract and Cross Reference sections. Point of Contact information was updated. USGS Thesaurus and keywords were added, and Process Steps were refined. Details about different Network Resource Name links was given in the Access Instructions section. Phone number for Metadata Contact was corrected. Minor typos were corrected. No data information was changed.
+        Process_Date: 20180926
+        Process_Contact:
+          Contact_Information:
+            Contact_Person_Primary:
+              Contact_Person: Susan A Cochran
+              Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+            Contact_Address:
+              Address_Type: mailing and physical
+              Address: 2885 Mission St.
+              City: Santa Cruz
+              State_or_Province: CA
+              Postal_Code: 95060
+              Country: United States
+            Contact_Voice_Telephone: 831-460-7545
+            Contact_Electronic_Mail_Address: scochran@usgs.gov
+  Spatial_Data_Organization_Information:
+    Direct_Spatial_Reference_Method: Raster
+    Raster_Object_Information:
+      Raster_Object_Type: Grid Cell
+  Spatial_Reference_Information:
+    Horizontal_Coordinate_System_Definition:
+      Planar:
+        Grid_Coordinate_System:
+          Grid_Coordinate_System_Name: Universal Transverse Mercator
+          Universal_Transverse_Mercator:
+            UTM_Zone_Number: 11
+            Transverse_Mercator:
+              Scale_Factor_at_Central_Meridian: 0.9996
+              Longitude_of_Central_Meridian: -117.00000
+              Latitude_of_Projection_Origin: 0.00000
+              False_Easting: 500000.0
+              False_Northing: 0.00
+        Planar_Coordinate_Information:
+          Planar_Coordinate_Encoding_Method: coordinate pair
+          Coordinate_Representation:
+            Abscissa_Resolution: 2.0
+            Ordinate_Resolution: 2.0
+          Planar_Distance_Units: Meters
+      Geodetic_Model:
+        Horizontal_Datum_Name: WGS84
+        Ellipsoid_Name: NAVD88
+        Semi-major_Axis: 6378137.00
+        Denominator_of_Flattening_Ratio: 298.257223563
+  Entity_and_Attribute_Information:
+    Overview_Description:
+      Entity_and_Attribute_Overview:
+        The complete 2006 - 2009 bathymetry data was originally archived as an ESRI grid
+        with the following attributes:
+        >Cell size = 2.0
+        >Number of rows = 8958
+        >Number of columns = 8958
+        >
+        >Data type = floating point
+        >
+        >Boundary
+        >Xmin = 284625.00
+        >Xmax = 302541.00
+        >Ymin = 3771055.00
+        >Ymax = 3788971.00
+        >
+        >Statistics
+        >Minimum value = -398.65
+        >Maximum value = 53.15
+        >Mean = -52.73
+        >Standard deviation = 68.80
+        >
+        >Coordinate system description
+        >Projection  UTM
+        >Zone  11
+        >Datum  WGS84
+        >Units  meter
+      Entity_and_Attribute_Detail_Citation: none
+  Distribution_Information:
+    Distributor:
+      Contact_Information:
+        Contact_Organization_Primary:
+          Contact_Organization: U.S. Geological Survey
+        Contact_Address:
+          Address_Type: mailing and physical address
+          Address: 345 Middlefield Rd
+          City: Menlo Park
+          State_or_Province: CA
+          Postal_Code: 94025-3561
+          Country: USA
+        Contact_Voice_Telephone: (650) 329-4309
+    Resource_Description: The .zip file (https://pubs.usgs.gov/ds/781/HuenemeCanyon/data/Bathymetry_HuenemeCanyon.zip) includes the .tfw, .tif, .tif.aux.xml, and .tif.ovr, files, as well as FGDC-compliant metadata for the Bathymetry data layer in the Hueneme Canyon and Vicinity region of California.
+    Distribution_Liability: Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data on any other system or for general or scientific purposes, nor shall the act of distribution constitute any such warranty.
+    Standard_Order_Process:
+      Digital_Form:
+        Digital_Transfer_Information:
+          Format_Name: GeoTiff
+          Format_Version_Number: ArcMap (version 10.0, ESRI, 2011)
+          Format_Specification: Raster data layer is registered TIFF image in the UTM Zone 10 coordinate system.
+          Format_Information_Content: The .zip file for the TIFF image includes the image (.tif), the world registration file (.tfw), and FGDC-compliant metadata.
+          File_Decompression_Technique: WinZip
+          Transfer_Size: 130
+        Digital_Transfer_Option:
+          Online_Option:
+            Computer_Contact_Information:
+              Network_Address:
+                Network_Resource_Name: https://pubs.usgs.gov/ds/781/HuenemeCanyon/data/Bathymetry_HuenemeCanyon.zip
+                Network_Resource_Name: https://pubs.usgs.gov/ds/781/HuenemeCanyon/data_catalog_HuenemeCanyon.html
+                Network_Resource_Name: https://pubs.usgs.gov/ds/781/
+            Access_Instructions: The first link will begin a direct download of the data. The second link is a landing page on which all of the downloadable data for a particular region are listed. The third link is a landing page for the entire data catalog.
+      Fees: none
+    Technical_Prerequisites: The downloadable data file has been compressed with the "zip" command and can be unzipped with Winzip (or other tool) on Windows systems. To utilize these data, the user must have software capable of uncompressing the WinZip file and importing and viewing an Esri ArcMap TIFF. Users should download the ArcGIS Project File, HuenemeCanyonGIS.mxd.zip, a compressed (with the "zip" command) version of the ArcMap document (.mxd) that has all the data layers loaded in the table of contents for "Hueneme Canyon and Vicinity" and has all the data symbolized as on the map sheets. Download and save this ArcGIS project file, including all data layers, to the directory the user has created for this GIS.
+  Metadata_Reference_Information:
+    Metadata_Date: 20180926
+    Metadata_Contact:
+      Contact_Information:
+        Contact_Organization_Primary:
+          Contact_Organization: U.S. Geological Survey, Pacific Coastal and Marine Science Center
+          Contact_Person: PCMSC Science Data Coordinator
+        Contact_Address:
+          Address_Type: mailing and physical
+          Address: 2885 Mission Street
+          City: Santa Cruz
+          State_or_Province: CA
+          Postal_Code: 95060-5792
+          Country: US
+        Contact_Voice_Telephone: 831-427-4747
+        Contact_Electronic_Mail_Address: pcmsc_data@usgs.gov
+    Metadata_Standard_Name: Content Standard for Digital Geospatial Metadata
+    Metadata_Standard_Version: FGDC-STD-001-1998

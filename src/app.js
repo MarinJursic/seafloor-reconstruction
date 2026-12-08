@@ -1,3 +1,4 @@
+import { openStudy } from "./study.js";
 import { TerrainView } from "./terrain.js";
 import { Profile } from "./profile.js";
 import { icon, mark } from "./icons.js";
@@ -63,7 +64,7 @@ $("#app").innerHTML = `
 </section>
 <section class="inside results"><div class="section-title"><h2>Holdout error</h2><button class="info" data-notes aria-label="Read evaluation method">${icon("info", 16)}</button></div>
 <div class="metrics"><div><span class="field-label">Mean absolute</span><strong id="mae"></strong></div><div><span class="field-label">Steep terrain</span><strong id="steep"></strong></div></div>
-<p class="stat-note"></p>${noteLink}
+<p class="stat-note"></p><div class="research-links">${noteLink}<button type="button" class="link-button" id="open-study">Transfer study ${icon("arrow", 13)}</button></div>
 </section>
 </aside>
 <section class="profile" aria-labelledby="profile-title"><div class="profile-head"><div class="profile-name"><span class="ab">A—B</span><h2 id="profile-title">Depth profile</h2></div>
@@ -92,6 +93,7 @@ $("#app").innerHTML = `
 <h3>Reading the map</h3><p>A is the north end of the profile. We chose this transect after scoring to show the largest local miss at 320 m. Amber shading on the profile marks withheld cells. The error layer colors only those strips and shows the visible banks in muted relief. Its shape follows the selected reconstruction. Its color scale saturates at 25 m. Drag or use arrow keys on the terrain to orbit. Use the profile’s arrow keys to step 20 m or Page Up and Page Down to step 200 m.</p>
 <h3>Data credit</h3><p>Dartnell, Ritchie, Finlayson and Kvitek (2015), BathymetryB [5m], edition 1.0, USGS Data Series 781. MBARI acquisition, USGS processing. Credit also to the California State University Monterey Bay Seafloor Mapping Lab. CC0 1.0. Research use only. ${srcLink}</p>
 </div></dialog>`;
+document.querySelector("#open-study").onclick = openStudy;
 const view = new TerrainView($(".viewport"), state, refresh);
 const profile = new Profile($(".chart"), state, selectRow);
 let data;

@@ -1,18 +1,9 @@
-Seafloor Gaps Explorer
+Seafloor Gaps Explorer | Research software case study | v2.0.0
 
-Explore a 4.8 km square of Monterey Canyon in 3D. Remove continuous strips from a multibeam-derived depth grid, compare two reconstructions, and inspect where each one misses the canyon relief.
+How accurately can a model reconstruct a missing seafloor survey strip on unfamiliar terrain? The offline explorer connects a rotatable Monterey Canyon surface to a measured-survey reference profile, withheld strips, reconstructions and error. The transfer study lets a reader change the survey, strip direction and gap width and inspect a calibrated interval against actual withheld reference depths.
 
-MBARI collected the deeper-water multibeam survey in 1998. USGS processed the soundings into a 5 m grid. This experiment averages 4 × 4 source cells to 20 m and compares predictions against that survey-derived surface. It uses three separate windows for training, validation and final testing.
+A Monterey-trained residual ensemble was compared with seven alternatives and ablations, including shape-preserving cubic interpolation and local universal kriging. A frozen protocol specified the external sites, sampling rule and endpoint before scoring. The study used six Hueneme Canyon tiles and one qualifying Half Moon Bay tile. Equal-site mean absolute depth error was 0.530 m for the ensemble, 0.594 m for PCHIP and 0.578 m for kriging. Removing along-strip features increased error to 0.560 m.
 
-Three east–west strips were hidden together in the final window. Linear interpolation joins their visible banks. The learned ridge model uses slopes on both banks to correct that estimate.
+Wider gaps and steep terrain exposed the limit. Average ensemble error rose from 0.254 m at 80 m to 0.894 m at 320 m. Its largest external miss was 37.30 m. Nominal 90% intervals covered 95.1% at Hueneme and 95.7% at Half Moon Bay. Comparisons are against processed USGS reference grids. These seven tiles cannot establish performance on other coastlines or true unsurveyed depths.
 
-Final mean absolute depth error (meters)
-Strip      Cells     Linear     Ridge     Linear on ≥20°     Ridge on ≥20°
- 80 m      2,880       2.05      1.80              2.95              2.68
-160 m      5,760       3.70      2.73              5.25              4.01
-320 m     11,520       8.51      5.78             11.58              8.09
-
-Ridge regression reduced average error at each width. At 320 m its worst single-cell miss reached 107.81 m, compared with 64.24 m for linear interpolation. The displayed profile was chosen after scoring to show that local failure. The three scenarios reuse the same strip centers, and nearby cells share seafloor structure. These scores describe one patch, one strip orientation and one processed reference grid. The original gridding may include interpolation.
-
-Source: Dartnell, Ritchie, Finlayson and Kvitek (2015), BathymetryB [5m]—Monterey Canyon and Vicinity, California, edition 1.0. USGS DS 781. MBARI acquisition, USGS processing. Credit also to the California State University Monterey Bay Seafloor Mapping Lab. CC0 1.0. Research use only.
-https://doi.org/10.5066/F7XD0ZQ4
+Independent project brief by Marin Jursic. Codex-assisted implementation, analysis and verification. Data credit to USGS and the named survey partners, including MBARI and CSUMB. Full attribution, formulas, limitations and the executable study accompany the release.

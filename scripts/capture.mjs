@@ -28,6 +28,12 @@ try {
   await page.locator("#profile-title").click();
   await page.mouse.move(1, 1);
   await page.screenshot({ path: "outputs/02-gap-error.png", fullPage: true });
+  await page.setViewportSize({ width: 1440, height: 1560 });
+  await page.getByRole("button", { name: "Transfer study" }).click();
+  await page
+    .locator("#transfer-study")
+    .screenshot({ path: "outputs/05-transfer-study.png" });
+  await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await page.locator('[data-layer="mask"]').click();
