@@ -1,13 +1,15 @@
-<a href="https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/monterey-showcase.html">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="outputs/showcase-still.png">
-    <img src="outputs/walkthrough.webp" alt="Parallel depth profiles cross a missing strip in Monterey Canyon. An amber line connects four points at 1,025 m and closes around a depression before the reconstructed surface fills in.">
-  </picture>
-</a>
-
 # Seafloor Reconstruction
 
-How much of a canyon can you recover when a strip of its depth map is missing? This explorer hides strips from a USGS survey grid, predicts their depths, and lets you compare each prediction with the survey.
+How much of a canyon can you recover when a strip of its depth map is missing? This explorer hides strips from a USGS survey grid, predicts their depths, and measures the error in meters.
+
+<a href="https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/monterey-showcase.html">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="outputs/walkthrough-poster.webp">
+    <source media="(max-width: 640px)" type="image/avif" srcset="outputs/walkthrough-mobile.avif">
+    <source type="image/avif" srcset="outputs/walkthrough.avif">
+    <img width="960" height="540" src="outputs/walkthrough.webp" alt="Parallel depth profiles cross a missing strip in Monterey Canyon. An amber line connects four points at 1,025 m and closes around a depression before the reconstructed surface fills in.">
+  </picture>
+</a>
 
 [Full-screen showcase (HTML)](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/monterey-showcase.html) · [Download the offline explorer](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/seafloor-gaps-explorer.html) · [Download the film](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/walkthrough.mp4)
 

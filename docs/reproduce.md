@@ -46,7 +46,9 @@ npm run record
 python scripts/package_release.py
 ~~~
 
-Recording requires FFmpeg with libx264 and libwebp_anim. Set FFMPEG to its executable path if needed. The 18-second, 1080p film samples the stored Monterey ridge predictions at 30 frames per second. It starts at column 156, then draws parallel profiles across the middle 320 m strip. Silver follows visible survey-grid depths. Amber follows the reconstruction. The camera uses 2× vertical exaggeration.
+Recording uses FFmpeg with libx264, libwebp, libwebp_anim and libaom-av1, and an AVIF muxer that supports animation (tested with FFmpeg 7.1). Set FFMPEG to its executable path if needed. The 18-second, 1080p film samples the stored Monterey ridge predictions at 30 frames per second. It starts at column 156, then draws parallel profiles across the middle 320 m strip. Silver follows visible survey-grid depths. Amber follows the reconstruction. The camera uses 2× vertical exaggeration.
+
+The README loads a 24 fps animated AVIF at 960 px wide on desktop or 576 px on phones. It also includes a WebP animation for browsers without AVIF support and a still image for reduced motion. All versions use the same 18-second reconstruction.
 
 The contour paths come from intersecting the same display triangles with horizontal depth planes every 25 m. At 1,025 m the featured path crosses two neighboring profiles twice each and closes around a depression. The animation shows the geometry of the stored prediction. After regenerating the Monterey terrain, run `python scripts/extract_contours.py` before rebuilding the showcase and recording the film.
 

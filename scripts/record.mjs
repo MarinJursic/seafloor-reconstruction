@@ -144,6 +144,76 @@ try {
     ],
     { stdio: "inherit" },
   );
+  const animatedProfiles = [
+    ["walkthrough.avif", 960],
+    ["walkthrough-mobile.avif", 576],
+  ];
+  for (const [filename, pixelWidth] of animatedProfiles) {
+    execFileSync(
+      ffmpeg,
+      [
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        video,
+        "-vf",
+        `fps=24,scale=${pixelWidth}:-2:flags=lanczos`,
+        "-an",
+        "-c:v",
+        "libaom-av1",
+        "-cpu-used",
+        "6",
+        "-row-mt",
+        "1",
+        "-threads",
+        "4",
+        "-crf",
+        "28",
+        "-b:v",
+        "0",
+        "-g",
+        "48",
+        "-pix_fmt",
+        "yuv420p",
+        "-loop",
+        "0",
+        "-f",
+        "avif",
+        join(scratch, filename),
+      ],
+      { stdio: "inherit" },
+    );
+  }
+  const poster = join(scratch, "walkthrough-poster.webp");
+  execFileSync(
+    ffmpeg,
+    [
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      still,
+      "-vf",
+      "scale=960:-2:flags=lanczos",
+      "-frames:v",
+      "1",
+      "-c:v",
+      "libwebp",
+      "-quality",
+      "80",
+      "-compression_level",
+      "6",
+      poster,
+    ],
+    { stdio: "inherit" },
+  );
+  for (const [filename] of animatedProfiles) {
+    await rename(join(scratch, filename), join("outputs", filename));
+  }
+  await rename(poster, "outputs/walkthrough-poster.webp");
   await rename(video, "outputs/walkthrough.mp4");
   await rename(preview, "outputs/walkthrough.webp");
   await rename(still, "outputs/showcase-still.png");

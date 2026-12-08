@@ -51,6 +51,7 @@ def package():
                     ".py",
                     ".png",
                     ".webp",
+                    ".avif",
                     ".mp4",
                     ".js",
                     ".css",
