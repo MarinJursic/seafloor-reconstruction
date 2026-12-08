@@ -901,3 +901,28 @@ th:first-child {
       transform 0.12s;
   }
 }
+
+@media (max-width: 600px) {
+  .map-tools button,
+  #settings-toggle {
+    width: 44px;
+    height: 44px;
+  }
+  .view-switch button,
+  .profile-seg button,
+  .width-label select,
+  .topbar nav button,
+  .brand {
+    min-height: 44px;
+  }
+  .map-tools {
+    right: -9px;
+    bottom: 40px;
+  }
+  .profile-seg {
+    gap: 10px;
+  }
+  .layer-switch {
+    gap: clamp(7px, 2.4vw, 14px);
+  }
+}
