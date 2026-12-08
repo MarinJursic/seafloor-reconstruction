@@ -1,3 +1,4 @@
+import { buildShowcase } from "./build-showcase.mjs";
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 const packed = await build({
@@ -43,3 +44,5 @@ html = html.replace(
 );
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
+
+await buildShowcase();

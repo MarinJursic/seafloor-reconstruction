@@ -1,7 +1,7 @@
-<a href="https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/walkthrough.mp4">
+<a href="https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/monterey-showcase.html">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="outputs/showcase-still.png">
-    <img src="outputs/walkthrough.gif" alt="Three missing strips of Monterey Canyon fill with amber depth predictions. The error map then reveals where they missed.">
+    <img src="outputs/walkthrough.webp" alt="A camera moves over a canyon wall. A silver depth trace turns amber across a missing strip as predicted depth contours spread over the gap.">
   </picture>
 </a>
 
@@ -9,7 +9,7 @@
 
 How much of a canyon can you recover when a strip of its depth map is missing? This explorer hides strips from a USGS survey grid, predicts their depths, and lets you compare each prediction with the survey.
 
-[Download the offline explorer](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/seafloor-gaps-explorer.html) · [Download the film](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/walkthrough.mp4)
+[Full-screen showcase (HTML)](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/monterey-showcase.html) · [Download the offline explorer](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/seafloor-gaps-explorer.html) · [Download the film](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/walkthrough.mp4)
 
 ## Try it
 

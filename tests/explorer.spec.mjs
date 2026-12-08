@@ -269,3 +269,102 @@ test("external controls match the frozen survey scores and accessible profile", 
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });
+
+test("full-bleed showcase frames desktop and portrait, pauses and handles browser full screen", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/showcase");
+  const canvas = page.locator("#film");
+  for (const [w, h] of [
+    [1280, 720],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width: w, height: h });
+    await expect
+      .poll(() => canvas.evaluate((c) => [c.width, c.height]))
+      .toEqual([w, h]);
+    expect(await canvas.boundingBox()).toEqual({
+      x: 0,
+      y: 0,
+      width: w,
+      height: h,
+    });
+    expect(await page.locator("body").innerText()).toBe("");
+  }
+  const capture = () => canvas.evaluate((c) => c.toDataURL());
+  const paused = await capture();
+  await page.keyboard.press("Space");
+  await expect(
+    page.getByRole("button", { name: "Pause animation" }),
+  ).toBeAttached();
+  await expect.poll(async () => (await capture()) !== paused).toBe(true);
+  await page.keyboard.press("Space");
+  await expect(
+    page.getByRole("button", { name: "Play animation" }),
+  ).toBeAttached();
+  await page.keyboard.press("f");
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Boolean(
+          document.fullscreenElement ||
+          document.querySelector("#status").textContent,
+        ),
+      ),
+    )
+    .toBe(true);
+  if (await page.evaluate(() => Boolean(document.fullscreenElement))) {
+    await expect(
+      page.getByRole("button", { name: "Exit full screen" }),
+    ).toBeAttached();
+    await page.keyboard.press("f");
+    await expect
+      .poll(() => page.evaluate(() => Boolean(document.fullscreenElement)))
+      .toBe(false);
+  } else {
+    await expect(page.getByRole("status")).toContainText(
+      "scene fills this window",
+    );
+    expect(await canvas.boundingBox()).toEqual({
+      x: 0,
+      y: 0,
+      width: 390,
+      height: 844,
+    });
+  }
+});
+test("showcase plays the embedded film offline without WebGL", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    offline: true,
+    reducedMotion: "reduce",
+  });
+  try {
+    await ctx.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type.startsWith("webgl") ? null : get.call(this, type, ...args);
+      };
+    });
+    const page = await ctx.newPage();
+    await page.goto(pathToFileURL(resolve("dist/monterey-showcase.html")).href);
+    const video = page.locator("video");
+    await expect(video).toBeVisible();
+    await expect
+      .poll(() =>
+        video.evaluate((v) => [
+          v.duration,
+          v.paused,
+          v.videoWidth,
+          v.videoHeight,
+        ]),
+      )
+      .toEqual([12, true, 1920, 1080]);
+    await page.keyboard.press("Space");
+    await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
+  } finally {
+    await ctx.close();
+  }
+});

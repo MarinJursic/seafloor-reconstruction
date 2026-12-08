@@ -14,14 +14,17 @@ def package():
     version = json.loads((ROOT / "package.json").read_text())["version"]
     html = OUT / "seafloor-gaps-explorer.html"
     shutil.copyfile(ROOT / "dist/index.html", html)
+    showcase = OUT / "monterey-showcase.html"
+    shutil.copyfile(ROOT / "dist/monterey-showcase.html", showcase)
     archive = OUT / f"seafloor-gaps-explorer-v{version}.zip"
-    files = [html, ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "CITATION.cff"]
+    files = [html, showcase, ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "CITATION.cff"]
     files.extend(
         ROOT / name
         for name in (
             "package.json",
             "package-lock.json",
             "index.html",
+            "showcase.html",
             "playwright.config.mjs",
             "AGENTS.md",
         )
@@ -47,7 +50,7 @@ def package():
                     ".md",
                     ".py",
                     ".png",
-                    ".gif",
+                    ".webp",
                     ".mp4",
                     ".js",
                     ".css",
@@ -58,7 +61,7 @@ def package():
                 files.append(p)
     with zipfile.ZipFile(archive, "w") as bundle:
         for path in sorted(set(files)):
-            name = html.name if path == html else path.relative_to(ROOT).as_posix()
+            name = path.name if path in (html, showcase) else path.relative_to(ROOT).as_posix()
             entry = zipfile.ZipInfo(name, (2026, 12, 8, 0, 0, 0))
             entry.external_attr = 0o100644 << 16
             bundle.writestr(
@@ -71,7 +74,7 @@ def package():
     (OUT / "SHA256SUMS").write_text(
         "".join(
             f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-            for p in (archive, html, OUT / "walkthrough.mp4")
+            for p in (archive, html, showcase, OUT / "walkthrough.mp4")
         )
     )
     print(archive.name, archive.stat().st_size, "bytes")

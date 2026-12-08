@@ -1,5 +1,9 @@
 # Release history
 
+## 2.2.0 · 2026-12-08
+
+Adds a full-screen 3D showcase of the canyon wall. The depth trace crosses a withheld strip and predicted contours spread out along it. Includes a 1080p film, an animated WebP and an offline viewer with portrait framing.
+
 ## 2.1.2 · 2026-12-08
 
 The README now opens with a silent, text-free loop of the canyon. Three strips disappear, fill with ridge predictions and reveal their reconstruction errors.
