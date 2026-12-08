@@ -62,8 +62,7 @@ def package():
             bundle.writestr(
                 entry,
                 path.read_bytes(),
-                compress_type=zipfile.ZIP_DEFLATED,
-                compresslevel=9,
+                compress_type=zipfile.ZIP_STORED,
             )
     with zipfile.ZipFile(archive) as check:
         assert check.testzip() is None

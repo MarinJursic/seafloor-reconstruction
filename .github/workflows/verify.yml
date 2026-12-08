@@ -1,14 +1,20 @@
 name: Verify release
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
+      CHROME_CHANNEL: chrome
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,9 +27,40 @@ jobs:
       - run: python -m pip install -r analysis/requirements.txt
       - run: python -m analysis.transfer.study evaluate
       - run: python -m unittest discover -s analysis -p 'test_*.py' -v
+      - name: Build from the released numerical artifacts
+        run: git restore -- public/data/transfer.json analysis/transfer/artifacts/tile-metrics.csv analysis/transfer/artifacts/intervals.csv
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: npm run test:ui
       - run: python scripts/package_release.py
+      - name: Stage verified downloads
+        if: github.event_name == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewer-downloads
+          path: |
+            outputs/seafloor-gaps-explorer*.zip
+            outputs/seafloor-gaps-explorer.html
+            outputs/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: verify
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewer-downloads
+      - name: Attach tested files to the published tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" seafloor-gaps-explorer*.zip seafloor-gaps-explorer.html SHA256SUMS
