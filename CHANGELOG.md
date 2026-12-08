@@ -1,5 +1,9 @@
 # Release history
 
+## 2.1.1 · 2026-12-08
+
+The four layer controls now have 44 px touch targets on phones, including 320 px screens.
+
 ## 2.1.0 · 2026-12-08
 
 Opens on the predicted strips. The survey, missing strips, reconstruction and error share one terrain view. The profile now hides withheld samples in Gaps. Adds a filmed walkthrough and a shorter guide to the existing results.

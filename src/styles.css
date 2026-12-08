@@ -923,6 +923,10 @@ th:first-child {
     gap: 10px;
   }
   .layer-switch {
-    gap: clamp(7px, 2.4vw, 14px);
+    gap: clamp(0px, calc(12vw - 39px), 14px);
+  }
+  .layer-switch button {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

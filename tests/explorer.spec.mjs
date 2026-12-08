@@ -138,6 +138,13 @@ test("mobile, tablet and intermediate layouts fit and retain all controls", asyn
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
+    if (width <= 600) {
+      for (const layer of await page.locator(".layer-switch button").all()) {
+        const bounds = await layer.boundingBox();
+        expect(bounds.width).toBeGreaterThanOrEqual(44);
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+      }
+    }
     await page.locator('[data-layer="mask"]').click();
     await expect(page.locator('[data-layer="mask"]')).toHaveAttribute(
       "aria-pressed",

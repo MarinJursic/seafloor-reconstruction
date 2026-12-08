@@ -2,9 +2,9 @@
 
 How much of a canyon can you recover when a strip of its depth map is missing? This explorer hides strips from a USGS survey grid, predicts their depths, and lets you compare each prediction with the survey.
 
-[![Walkthrough of the survey, missing strips, predicted depth and error in Monterey Canyon](outputs/walkthrough.gif)](https://github.com/MarinJursic/seafloor-reconstruction/releases/download/v2.1.0/walkthrough.mp4)
+[![Walkthrough of the survey, missing strips, predicted depth and error in Monterey Canyon](outputs/walkthrough.gif)](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/walkthrough.mp4)
 
-[Download the offline explorer](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/seafloor-gaps-explorer.html) · [Download the 13-second MP4](https://github.com/MarinJursic/seafloor-reconstruction/releases/download/v2.1.0/walkthrough.mp4)
+[Download the offline explorer](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/seafloor-gaps-explorer.html) · [Download the 13-second MP4](https://github.com/MarinJursic/seafloor-reconstruction/releases/latest/download/walkthrough.mp4)
 
 ## Try it
 
